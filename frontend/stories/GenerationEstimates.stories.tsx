@@ -42,6 +42,9 @@ function progressStory(state: ProgressState, expected: string): Story {
     play: async ({ canvasElement }) => {
       const page = within(canvasElement.ownerDocument.body);
       const dialog = await page.findByRole("dialog", { name: "Making your selected chapters…" });
+      const track = within(dialog).getByRole("progressbar");
+      await expect(track.classList.contains("active")).toBe(state === "running");
+      await expect(dialog.querySelector(".recording-booth")).toHaveAttribute("aria-hidden", "true");
       await expect(within(dialog).getByText("Estimated time left")).toBeVisible();
       await expect(within(dialog).getByText(expected)).toBeVisible();
       await expect(within(dialog).getByText(`${state === "running" ? 1 : 0} of 3 recorded`)).toBeVisible();

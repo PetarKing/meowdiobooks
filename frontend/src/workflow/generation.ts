@@ -114,6 +114,10 @@ export function readyChapterCount(run: GenerationRun | undefined, job: Job | und
   return Math.max(0, run.chapterIds.findIndex((id) => job?.message?.startsWith(`${id}:`)));
 }
 
+export function waitingForAudioCapacity(job: Job | undefined) {
+  return job?.status === "running" && /^Waiting for audio capacity \(queue position \d+\)$/.test(job.message ?? "");
+}
+
 export function remainingGenerationTime(
   run: GenerationRun | undefined,
   job: Job | undefined,
@@ -121,7 +125,7 @@ export function remainingGenerationTime(
   policy: GenerationEstimatePolicy = publicGenerationEstimatePolicy,
 ) {
   if (job?.status === "queued") return "Waiting to start";
-  if (job?.status === "running" && /^Waiting for audio capacity \(queue position \d+\)$/.test(job.message ?? "")) {
+  if (waitingForAudioCapacity(job)) {
     return "Waiting for audio capacity";
   }
   if (!run) return "Estimating…";

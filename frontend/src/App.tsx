@@ -5,7 +5,7 @@ import { useAppearance } from "./app/useAppearance";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { useWorkflowModel } from "./app/useWorkflowModel";
 import { usePageNavigation } from "./app/usePageNavigation";
-import { hasGenerationAction } from "./workflow/generation";
+import { hasGenerationAction, waitingForAudioCapacity } from "./workflow/generation";
 import { remainingDialogueTime } from "./workflow/dialogueEstimate";
 import { BrandMark, BrandWordmark } from "./components/Brand";
 import { DialogSurface } from "./components/DialogSurface";
@@ -52,6 +52,9 @@ export default function App(props: AppProps) {
   useEffect(() => { warmBookReturnAnimation(); }, []);
   const { appearance, resolvedAppearance, setAppearance } = useAppearance(props.appearance, props.onAppearanceChange);
   const { castLaunchPending, activeJob, activeJourneyStep, book, bookPendingDeletion, busy, cancelActiveJobLabel, cancelActiveStageJob, cancelRequestPending, capabilities, completed, deleteBook, deletingBookId, dialogue, dialogueLaunchPending, dialogueProcessing, dialogueRouteChoiceOpen, error, extractionTransition, gateway, generateComplete, generationInProgress, generationReady, generationRemaining, generationRun, hasDraft, home, hydrate, libraryExports, navigateProduct, processMessage, processingOverlaySuppressed, productView, progress, recoveringDownstreamDialogue, renderHeader, reviewTransition, routeStage, runDialogueTranscript, setBookPendingDeletion, setDialogueRouteChoiceOpen, setHome, setStage, showCancelActiveJob, showWizard, sidebarCollapsed, snapshot, stage, stageIndex, stages, stepOverrides, t, toggleSidebar, unlockedThrough, uploadingCharacterId } = model;
+  const recording = activeJob?.status === "running" && !waitingForAudioCapacity(activeJob)
+    && processMessage !== reconnectingJobMessage && progress < 100
+    && !cancelRequestPending && !activeJob.cancel_requested_at;
   const StepOverride = activeJourneyStep ? stepOverrides[activeJourneyStep.id] : undefined;
   // Only the visible built-in action dock owns generation failures. Return retries,
   // custom steps and unrelated operations retain the shell's error presentation.
@@ -145,9 +148,9 @@ export default function App(props: AppProps) {
     {uploadingCharacterId && <DialogBackdrop className="process-overlay"><DialogSurface aria-labelledby="voice-clone-progress-title" className="process-modal"><span className="eyebrow">{t("processing.contextLabel", { ns: "edition" })}</span><h2 id="voice-clone-progress-title">{t("Creating cloned audition…")}</h2><div className="processing-track active" style={{ "--progress": "42%" } as CSSProperties} role="progressbar" aria-label={t("Cloned audition generation progress")}><i style={{ width: "42%" }} /></div><p>{t("voiceClone.progressDescription", { ns: "edition" })}</p></DialogSurface></DialogBackdrop>}
     {generationInProgress && <DialogBackdrop className="process-overlay generation-overlay">
       <DialogSurface className="process-modal generation-modal" aria-labelledby="generation-progress-title">
-        <span className="eyebrow">{t("Making your audiobook")}</span>
+        {!props.presentationPalette && <div className="recording-booth" aria-hidden="true" />}
         <h2 id="generation-progress-title">{t(processMessage === reconnectingJobMessage ? reconnectingJobMessage : progress >= 100 ? "Finishing your chapter audio…" : "Making your selected chapters…")}</h2>
-        <div className={`processing-track determinate ${activeJob?.status === "running" ? "active" : ""}`} style={{ "--progress": `${progress}%` } as CSSProperties} role="progressbar" aria-label={t("Chapter generation progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><i style={{ width: `${progress}%` }} /></div>
+        <div className={`processing-track determinate ${recording ? "active" : ""}`} style={{ "--progress": `${progress}%` } as CSSProperties} role="progressbar" aria-label={t("Chapter generation progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><i style={{ width: `${progress}%` }} /></div>
         <dl className="generation-progress-facts">
           <div><dt>{t("Chapters")}</dt><dd>{t("{{ready}} of {{total}} recorded", { ready: generationReady, total: generationRun?.chapterIds.length ?? 0 })}</dd></div>
           <div><dt>{t("Estimated time left")}</dt><dd>{t(generationRemaining, { defaultValue: generationRemaining })}</dd></div>
