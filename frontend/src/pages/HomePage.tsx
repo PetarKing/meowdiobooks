@@ -11,7 +11,7 @@ export function HomePage({ model }: { model: HomePageModel; }) {
   const totalAssetBytes = books.reduce((total, row) => total + (row.asset_size_bytes ?? 0), 0);
 
   return <>
-    <StudioHero compact={books.length > 0} title={<>{t("From page")}<br /><em>{t("to performance.")}</em></>} description={t("Turn a book into an audiobook, with control at every step.")}>
+    <StudioHero compact={books.length > 0} hasFile={Boolean(file)} title={<>{t("From page")}<br /><em>{t("to performance.")}</em></>} description={t("Turn a book into an audiobook, with control at every step.")}>
       <section className={`quick-import ${file ? "has-file" : ""}`} aria-labelledby="quick-import-title">
         <h2 id="quick-import-title" className="visually-hidden">{t(file ? "Ready to begin" : "Start another book")}</h2>
         {file ? <div className="quick-import-ready">
@@ -46,11 +46,11 @@ export function HomePage({ model }: { model: HomePageModel; }) {
           <b>{books.length === 1 ? t("1 book") : t("{{count}} books", { count: books.length })}</b>
           <span>{t("{{size}} used", { size: formatFileSize(totalAssetBytes) })}</span>
         </div>}>
-          <div className="recent-books">{books.map((row) => {
+          <div className="recent-books">{books.map((row, index) => {
             const opening = openingBookId === row.id;
             return <article key={row.id}>
               <button className="recent-book-open" disabled={Boolean(openingBookId) || Boolean(deletingBookId)} aria-busy={opening} onClick={() => void openBook(row)}>
-                <Manuscript />
+                <Manuscript edition={index % 3} />
                 <span className="recent-book-details">
                   <strong>{row.title}</strong>
                   <small>{t("{{count}} pages · {{size}}", { count: row.page_count ?? "?", size: formatFileSize(row.asset_size_bytes ?? 0) })}</small>

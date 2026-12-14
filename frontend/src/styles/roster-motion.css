@@ -89,11 +89,10 @@
   .cast-board .cast-roster-identity:hover { transform: none; box-shadow: none; }
   .recent-books article { transform: none; transition: background-color 220ms ease, box-shadow 220ms ease; }
   .recent-books article:hover { transform: none; }
-  .recent-books article:has(.recent-book-open:is(:hover, :focus-visible)) { background: color-mix(in srgb, var(--matcha-soft) 24%, var(--paper)); }
-  .recent-books .recent-book-open:hover .recent-book-arrow { color: var(--poppy); transform: translate(3px, -3px); }
+  .recent-books .recent-book-open:hover .recent-book-arrow { color: inherit; transform: translate(3px, -3px); }
 }
 .recent-books .recent-book-arrow { display: inline-block; transition: transform 320ms cubic-bezier(.2, .8, .2, 1), color 220ms ease; }
-.recent-books .recent-book-open:focus-visible .recent-book-arrow { color: var(--poppy); transform: translate(3px, -3px); }
+.recent-books .recent-book-open:focus-visible .recent-book-arrow { color: inherit; transform: translate(3px, -3px); }
 .voice-cast-board .cast-roster-card:has(.voice-tile-wave) .cast-roster-curve :is(.curve-horizontal, .curve-vertical) {
   stroke: var(--poppy);
   animation: roster-curve-audio 1900ms ease-in-out infinite;

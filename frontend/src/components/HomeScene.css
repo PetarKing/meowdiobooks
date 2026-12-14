@@ -1,14 +1,51 @@
-/* The atmosphere fills the viewport without participating in content layout. */
-.app-shell:has(.home-scene) { position: relative; isolation: isolate; overflow: clip; }
-.app-shell:has(.home-scene) .topbar { background: color-mix(in srgb, var(--canvas) 88%, transparent); }
-.home-scene.reading-cat-companion { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; isolation: auto; }
-.studio-hero--hybrid .studio-hero-copy { position: relative; z-index: 1; }
-.studio-hero--hybrid h1 { margin: 22px 0; }
-.studio-hero--hybrid .studio-hero-copy > p { font-size: 16px; max-width: 390px; margin-bottom: 28px; }
-.studio-hero--hybrid .quick-import { max-width: 440px; }
-.home-main:has(.home-scene) .home-flow:has(.wip-shelf) { position: relative; z-index: 1; margin-inline: -24px; border: 1px solid transparent; }
-@media (max-width: 750px) {
-  .studio-hero--hybrid .studio-hero-copy > p { font-size: 14px; margin-bottom: 20px; }
-  .studio-hero--hybrid .home-mobile-library { align-self: flex-start; padding: 8px 12px; background: color-mix(in srgb, var(--canvas) 92%, transparent); border-radius: 8px; }
+/* Painted in the coordinate space of the spreads, independent of the layout. */
+.flying-book .sanctuary-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.book-glint { opacity: .46; }
+.book-song g, .book-water { opacity: 0; }
+.music-box { position: relative; display: grid; place-items: center; width: min(230px, 70%); height: 50px; color: var(--brass); }
+.music-box > svg { width: 100%; }
+.music-box-key {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid #ffd78b;
+  padding: 0;
+  background: #10233a;
+  color: #fff3bb;
+  box-shadow: 0 0 0 1px #845637, 0 3px 6px #140b0a55;
+  cursor: pointer;
 }
-@media (prefers-reduced-motion: reduce) { .home-scene * { animation: none !important; } }
+.music-box-key::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-radial-gradient(circle, transparent 0 2px, #ffffff35 2.5px 3px),
+    conic-gradient(from 25deg, transparent, #ffe9aa59, transparent 25%, transparent 50%, #ffe9aa55, transparent 75%);
+}
+.music-box-key svg { display: block; position: relative; margin: auto; width: 72%; padding: 1px; border-radius: 50%; background: #a1252d; border: 1px solid #ffe6ad; }
+.music-box-key:is(:hover, :focus-visible) { outline: 2px solid var(--brass); outline-offset: 3px; }
+.music-box-key:hover svg { background: #bc412b; }
+@media (prefers-reduced-motion: no-preference) {
+  .music-box-key[data-playing=true]::before { animation: studio-turn 2.1s linear infinite; }
+  .book-water { opacity: .74; animation: waterfall 1.3s linear infinite; }
+  .book-glint { animation: book-light 4.7s ease infinite; }
+  .flying-book:has([data-playing=true]) .book-glint { animation-duration: 1.16s; }
+  .flying-book:has([data-playing=true]) .book-song g { animation: song-flight 2.75s linear infinite; }
+}
+@keyframes studio-turn { to { transform: rotate(1turn); } }
+@keyframes waterfall { to { stroke-dashoffset: -111; } }
+@keyframes book-light {
+  0%, 45%, 70%, 100% { opacity: 0; }
+  55% { opacity: 1; }
+  62% { opacity: .35; }
+}
+@keyframes song-flight {
+  0% { opacity: 0; transform: translate(0, 0); }
+  14% { opacity: 1; transform: translate(-75px, -90px); }
+  32% { transform: translate(-245px, -55px); }
+  56% { opacity: 1; transform: translate(-520px, -77px); }
+  80% { transform: translate(-817px, 80px); }
+  100% { opacity: 0; transform: translate(-980px, 285px); }
+}

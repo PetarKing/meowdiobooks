@@ -27,17 +27,20 @@ export function Ribbon() {
   </svg>;
 }
 
-/** A clothbound placeholder for unfinished books. Never written into an export. */
-export function Manuscript() {
-  return <svg className="manuscript" viewBox="0 0 72 96" width="72" height="96" aria-hidden="true">
-    <rect x="1" y="1" width="70" height="94" rx="4" fill="currentColor" />
-    <path d="M9 1v94" stroke="#000" opacity=".22" strokeWidth="3" />
-    <g fill="none" stroke="#f8dda0" strokeWidth="1.2">
-      <path d="M2 11h6m-6 4h6M2 82h6m-6 4h6M16 8h48v80H16Z" opacity=".76" />
-      <path d="M16 16q8 0 8-8m32 0q0 8 8 8M16 80q8 0 8 8m32 0q0-8 8-8" />
-      <ellipse cx="40" cy="48" rx="18" ry="22" />
-      <path d="M25 48h6l2-4 3 9 4-16 3 21 3-14 3 4h6" strokeLinejoin="round" strokeWidth="1.8" />
+/** Gilt tooling for the local shelf. Export covers always come from the book. */
+export function Manuscript({ edition }: { edition: number }) {
+  return <svg className="manuscript" viewBox="0 0 84 100" fill="none" stroke="currentColor" aria-hidden="true">
+    <g strokeWidth=".8">
+      <path d="M3 50C3-4 81-4 81 50S3 104 3 50Zm4 0C7 0 77 0 77 50S7 100 7 50Z" />
+      {Array.from({ length: 32 }, (_, i) =>
+        <path key={i} d={i % 4 ? "M42 13v4" : "M42 13v7"} transform={`rotate(${i * 11.25} 42 50)`} />)}
+      <path d="M15 13Q36 15 42 1q6 14 27 12M15 87q21-2 27 12 6-14 27-12" />
     </g>
-    <path fill="#f8dda0" d="m40 15 1.5 4.5L46 21l-4.5 1.5L40 27l-1.5-4.5L34 21l4.5-1.5ZM32 78h16v1H32z" />
+    <g fill="currentColor" stroke="none">
+      <path d="m42 1 4 6-4 6-4-6zm0 86 4 6-4 6-4-6zM0 50l5-4 5 4-5 4zm74 0 5-4 5 4-5 4z" />
+      {edition === 0 && <path d="M51 25c-24 8-20 41 13 34C49 86 9 63 23 37q10-15 28-12Zm2 5 2 9 8 3-8 2-2 9-3-9-8-2 8-3Z" />}
+      {edition === 1 && <path d="M42 21c0 11-13 16-13 27 0 19 26 19 26 0 0-11-13-16-13-27ZM28 41C12 28 11 63 36 63 25 57 23 51 20 40ZM56 41C72 28 73 63 48 63 59 57 61 51 64 40ZM41 64h2v15h-2Z" />}
+      {edition === 2 && <path d="M43 20 24 56l19-4Zm3 9 15 27-15-4ZM19 59l24-4 22 4-9 10H30Zm6 13h34l-7 3H32Z" />}
+    </g>
   </svg>;
 }
