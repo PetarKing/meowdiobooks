@@ -10,9 +10,17 @@ const accents = [
 
 export function speakerAccent(reader: string): string {
   const name = reader.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+  return accents[identityHash(name) % accents.length];
+}
+
+export function stableHue(value: string) {
+  return identityHash(value) % 360;
+}
+
+function identityHash(value: string) {
   let hash = 2166136261;
-  for (const character of name) {
+  for (const character of value) {
     hash = Math.imul(hash ^ character.codePointAt(0)!, 16777619);
   }
-  return accents[(hash >>> 0) % accents.length];
+  return hash >>> 0;
 }

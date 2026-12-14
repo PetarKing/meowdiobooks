@@ -1,5 +1,6 @@
 import { usePresentationPortalAttributes } from "./presentationContext";
 import { createPortal } from "react-dom";
+import { stableHue } from "../workflow/speakerColor";
 import { userFacingDetail } from "../workflow/presentation";
 import { CollectionToolbar } from "./CollectionToolbar";
 import { CastRosterCard } from "./CastRosterCard";
@@ -560,7 +561,7 @@ export function CastIdentityReview({
       {visibleGroups.map((group) => { const suspicious = group.needsReview && group.labels.length > 3; return <CastRosterCard
         key={group.key}
         name={group.name} symbol={suspicious ? "!" : tileSymbol(group)}
-        portraitClassName={`portrait-tone-${groups.indexOf(group) % 4}`}
+        portraitClassName={`portrait-tone-${Math.floor(stableHue(group.key) / 90)}`}
         detail={t(group.occurrenceCount === 1 ? "{{count}} line" : "{{count}} lines", { count: group.occurrenceCount })}
         badge={<>{group.needsReview ? <span className="cast-review-badge required">{t("Must review")}</span> : group.advisoryReview ? <span className="cast-review-badge advisory">{t("Should review")}</span> : null}{group.labels.some((label) => cast.previousVoiceMatches?.[label]) && <span className="previous-book-badge">{t("From prior book")}</span>}</>}
         cardClassName={`${group.labels.some((label) => cast.previousVoiceMatches?.[label]) ? "previous-book-match" : ""} ${group.needsReview ? "needs-review" : group.advisoryReview ? "has-suggestions" : "ready"} ${group.autoGrouped ? "auto-grouped" : ""} ${group.qwenReview ? "qwen-review" : ""} ${suspicious ? "suspicious-merge" : ""} ${active?.key === group.key ? "selected" : ""} ${draggedGroupKey === group.key ? "dragging" : ""} ${dropTargetKey === group.key ? "drop-target" : ""} ${mergeSuccessKey === group.key ? "merge-success" : ""}`}

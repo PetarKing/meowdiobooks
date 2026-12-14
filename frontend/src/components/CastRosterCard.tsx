@@ -22,7 +22,14 @@ export function CastRosterCard({
   name, symbol, detail, badge, portraitContent, portraitCue, cardClassName = "",
   portraitClassName = "", detailClassName = "", dataSharedVoiceGroup, style, inspectRef, inspectProps, previewProps,
 }: CastRosterCardProps) {
-  const portrait = portraitContent ?? <strong aria-hidden="true">{symbol}</strong>;
+  const portrait = <>
+    <svg className="cast-medallion" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+      <circle cx="42" cy="42" r="39" fill="var(--paper)" stroke="currentColor" />
+      <circle cx="42" cy="42" r="35" stroke="currentColor" fill="currentColor" fillOpacity=".1" strokeOpacity=".55" />
+      <path d="M37 5 42 0l5 5-5 5ZM37 79l5-5 5 5-5 5Z" fill="currentColor" />
+    </svg>
+    {portraitContent ?? <strong aria-hidden="true">{symbol}</strong>}
+  </>;
   const details = <><span className="cast-roster-name">{name}</span>{(detail || badge) && <span className="cast-roster-subline">{detail && <small className="cast-roster-meta">{detail}</small>}{badge && <span className="cast-roster-review">{badge}</span>}</span>}</>;
   const curve = <svg className="cast-roster-curve" aria-hidden="true" viewBox="0 0 120 120" preserveAspectRatio="none">
     <path className="cast-roster-field field-horizontal" d="M26 -12 C102 26 111 69 17 134 L220 134 L220 -12 Z" />
