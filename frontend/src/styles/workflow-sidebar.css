@@ -1,8 +1,18 @@
 /* Tablet/desktop sidebar. Phone keeps the existing numbered progress strip. */
 .rail-tools { display: none; }
 @media (min-width: 751px) {
-  .rail { padding-top: 22px; overflow-y: auto; overflow-x: hidden; }
+  .rail { border-right: 1px solid var(--line); padding-top: 22px; background: color-mix(in srgb, var(--paper) 48%, var(--canvas)); overflow-y: auto; overflow-x: hidden; }
   .rail nav { padding-top: 10px; }
+  .rail .book-mini { align-items: center; padding: 0 0 18px; }
+  .rail .book-mini strong {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: 400 16px/1.2 var(--font-heading);
+  }
+  .rail .book-mini .cover { border-left: 3px double var(--honey); box-shadow: var(--shadow-sm); }
   .rail nav button,
   .rail nav button.active,
   .rail nav button.done:not(.active),
@@ -15,11 +25,12 @@
   .rail nav button.revising b { width: 20px; height: 24px; flex: 0 0 20px; border: 0; background: transparent; color: var(--muted); transform: none; }
   .rail nav button.done b { color: var(--green); }
   .rail nav button.active,
-  .rail nav button.active:hover { background: color-mix(in srgb, var(--poppy) 6%, var(--canvas)); }
+  .rail nav button.active:hover { background: var(--blush); border-radius: 6px 12px 12px 6px; }
   /* The marker is decorative; aria-current, the stage name and status remain authoritative. */
   .rail nav button.active b,
-  .rail nav button.active.done b { position: relative; font-size: 0; }
-  .rail nav button.active b::before { content: '♥'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--poppy); font: 400 16px/1 var(--font-sans); }
+  .rail nav button.active.done b { position: relative; font-size: 0;
+    background: var(--poppy); clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%); }
+  .rail nav button.active b::before { content: '♥'; position: absolute; top: 43%; left: 50%; transform: translate(-50%, -50%); color: var(--action-ink); font: 400 12px/1 var(--font-sans); }
   .rail nav button small { font-size: 11px; line-height: 1.4; color: var(--muted); }
   .rail nav button.active strong { color: var(--ink); }
   .rail nav button.revising:not(.active) b,

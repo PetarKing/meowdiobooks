@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { PresentationRoot } from "../components/PresentationRoot";
 import { HomePage, type HomePageModel } from "./HomePage";
 import { changeAppLocale } from "../i18n";
 
@@ -26,6 +27,20 @@ describe("Selected PDF import", () => {
       expect(screen.queryByText("你的有声书工作室")).not.toBeInTheDocument();
     } finally { await changeAppLocale("en"); }
   });
+
+  it("switches the sanctuary without losing the selected file", () => {
+    const { container, rerender } = render(<PresentationRoot appearance="light"><ImportPage /></PresentationRoot>);
+    const scene = container.querySelector(".sanctuary-art img");
+    expect(scene).toHaveAttribute("alt", "");
+    const daytime = scene?.getAttribute("src");
+    const replacement = new File(["%PDF"], "another.pdf", { type: "application/pdf" });
+    fireEvent.change(screen.getByLabelText("Choose another file"), { target: { files: [replacement] } });
+
+    rerender(<PresentationRoot appearance="dark"><ImportPage /></PresentationRoot>);
+    expect(scene?.getAttribute("src")).not.toEqual(daytime);
+    expect(screen.getByText(replacement.name)).toBeInTheDocument();
+  });
+
   it("replaces the chosen PDF directly, preserving the current file when the picker is cancelled", () => {
     render(<ImportPage />);
     const replacementInput = screen.getByLabelText("Choose another file");

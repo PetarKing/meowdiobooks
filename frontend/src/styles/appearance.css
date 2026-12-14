@@ -21,7 +21,8 @@
   --inverse-surface: #2d3825;
   --inverse-ink: #fefff8;
   --inverse-muted: #d1d9be;
-  --cover-start: #3c502b;
+  --binding: #785825;
+  --cover-start: #315044;
   --cover-end: #293725;
   --matcha: #a5b779;
   --matcha-soft: #e6ead8;
@@ -55,7 +56,8 @@
   --inverse-surface: #1e3025;
   --inverse-ink: #faf3e6;
   --inverse-muted: #d2d8c9;
-  --cover-start: #4b6652;
+  --binding: #efc880;
+  --cover-start: #365747;
   --cover-end: var(--folio-paper);
   --matcha: #b6dcac;
   --matcha-soft: var(--folio-soft);

@@ -1,3 +1,4 @@
+import { Manuscript, StudioGlyph } from "../components/StudioArtwork";
 import type { WorkflowModel } from "../app/useWorkflowModel";
 import { StudioHero } from "../components/StudioHero";
 import { Panel } from "../components/Ui";
@@ -25,7 +26,7 @@ export function HomePage({ model }: { model: HomePageModel; }) {
           <button className="primary" disabled={busy} onClick={() => void importBook()}>{t("Import book")} →</button>
         </div> : <label className="quick-upload">
           <input type="file" accept=".pdf,.epub,.txt,.md,application/pdf,application/epub+zip,text/plain,text/markdown" onChange={(event) => setFile(event.target.files?.[0])} />
-          <span className="quick-upload-icon" aria-hidden="true">＋</span>
+          <span className="quick-upload-icon" aria-hidden="true"><StudioGlyph name="import" /></span>
           <span><strong>{t("Choose book")}</strong><small>{t("PDF, EPUB, TXT, Markdown")}</small><small>{t("Up to {{size}} MB", { size: importLimitMB })}</small></span>
           <span className="upload-arrow" aria-hidden="true">↗</span>
         </label>}
@@ -49,6 +50,7 @@ export function HomePage({ model }: { model: HomePageModel; }) {
             const opening = openingBookId === row.id;
             return <article key={row.id}>
               <button className="recent-book-open" disabled={Boolean(openingBookId) || Boolean(deletingBookId)} aria-busy={opening} onClick={() => void openBook(row)}>
+                <Manuscript />
                 <span className="recent-book-details">
                   <strong>{row.title}</strong>
                   <small>{t("{{count}} pages · {{size}}", { count: row.page_count ?? "?", size: formatFileSize(row.asset_size_bytes ?? 0) })}</small>
