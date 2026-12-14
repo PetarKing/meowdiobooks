@@ -46,6 +46,21 @@ Prompt: “Create one premium decorative bitmap asset for a Japanese-inspired fa
 
 `styles/atmosphere.css` places it as a washed-out background at the upper right of canonical working stages. It carries no labels or hit targets. A slow, 8–10px position sway is decorative; `prefers-reduced-motion: reduce` stops it. A custom `PresentationRoot` semantic palette marks its visual root and excludes the fixed-color artwork. The canvas/color variables still come from the host. Reproduce appearance and layout checks with the production Storybook fixtures.
 
+### Inside the sanctuary
+
+The December 2026 studio update uses four local WebPs generated with the built-in ImageGen tool. The input material came from this repository and the resulting design study. No book covers, user manuscripts or voice samples were supplied. All paths below are relative to `frontend/src/assets/`.
+
+| File | Dimensions | WebP encoding | Source and direction |
+| --- | --- | --- | --- |
+| `brand/sanctuary-night.webp` | 1536 × 1024 | `cwebp -q 85` | Relight the original sanctuary for night. Keep the orange tabby, framing, open book and roofs, with lantern light, a crescent moon and a cool misty garden. |
+| `illustrations/booth-night.webp` | 1120 × 458 | `cwebp -q 86 -resize 1120 0` | Use the recording dialog study to paint a standalone booth. Place the cat at a brass mic with round glasses and headphones, a burgundy book, cherry boughs and a moonlit round window. |
+| `illustrations/booth-day.webp` | 1120 × 458 | `cwebp -q 86 -resize 1120 0` | Use the same study and camera angle in spring daylight with pale mountains, dappled sun and cream paper. |
+| `illustrations/library-sunset.webp` | 1360 × 426 | `cwebp -q 84 -resize 1360 0` | Use the night booth as a character reference. Show the cat asleep on the bound volume, the folded glasses, cloth spines, brass lamp and sunset beyond the sanctuary. |
+
+The initial recording dialog study used the saved [phone progress dialog](verification/generation-estimates/after-running-phone.png) and [daylight Home](reviews/dark-appearance/home-light.jpg). Only the separately generated scenes ship. Progress values, translated labels and actions remain HTML.
+
+The ribbon, action glyphs, manuscript binding and cast medallion are original SVG paths in `components/StudioArtwork.tsx` and `components/CastRosterCard.tsx` under `frontend/src/`. The review completion state reuses the repository’s reading-cat SVG.
+
 ## Heart brand identity — 31 October 2026
 
 Owner-selected design: capital-M Meowdiobooks wordmark, heart replacing the i dot,
