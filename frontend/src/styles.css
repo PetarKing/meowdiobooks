@@ -521,7 +521,7 @@ main { width: 100%; max-width: 1480px; padding: 44px clamp(24px,4vw,64px) 48px; 
   padding: var(--booth-inset);
   text-align: left;
 }
-[data-appearance="dark"] .generation-modal:has(.recording-booth) { background: #122e27; }
+[data-appearance="dark"] .generation-modal:has(.recording-booth) { background: #0e2b3d; }
 .recording-booth {
   margin: calc(-1 * var(--booth-inset)) calc(-1 * var(--booth-inset)) 22px;
   width: calc(100% + 2 * var(--booth-inset));

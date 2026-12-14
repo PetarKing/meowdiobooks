@@ -24,7 +24,7 @@ import type { DialogueConflictGroup } from "./helpers";
 import { speakerAccent } from "../workflow/speakerColor";
 
 export function StepEyebrow({ stage, children }: { stage: WizardStep; children: ReactNode; }) {
-  return <span className="step-eyebrow"><StudioGlyph name={stage} />{children}<PhaseHelp stage={stage} /></span>;
+  return <span className="step-eyebrow" data-studio-stage={stage}><StudioGlyph name={stage} />{children}<PhaseHelp stage={stage} /></span>;
 }
 
 export function PageTitle({ stage, step, title, copy }: { stage: WizardStep; step: string; title: string; copy?: string; }) {
