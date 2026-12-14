@@ -1,3 +1,4 @@
+import { Ribbon } from "../components/StudioArtwork";
 import { BrandMark } from "../components/Brand";
 import { useState } from "react";
 import { ReadingCatCompanion } from "../components/ReadingCatCompanion";
@@ -28,10 +29,15 @@ export function LibraryPage({ model }: { model: LibraryPageModel; }) {
   const empty = !loadingFirstEditions && !libraryExports.length && !libraryError;
   return <section className={`library-page${empty ? " library-page--empty" : ""}`} aria-busy={libraryLoading}>
     {!empty && <header className="library-head">
-      {libraryExports.length > 0 && <ReadingCatCompanion variant="library" />}
-      <div className="library-head-copy"><h1>{t("Your audiobooks")}</h1><p>{t("library.storageDescription", { ns: "edition" })}</p></div>
-
-      {(loadingFirstEditions || libraryExports.length > 0) && <span className="library-count" aria-live="polite">{libraryLoading ? t("Loading…") : libraryExports.length === 1 ? t("1 audiobook") : t("{{count}} audiobooks", { count: libraryExports.length })}</span>}
+      <div className="library-head-copy">
+        <div className="studio-heading-line">
+          <Ribbon />
+          {(loadingFirstEditions || libraryExports.length > 0) && <span className="library-count" aria-live="polite">{libraryLoading ? t("Loading…") : libraryExports.length === 1 ? t("1 audiobook") : t("{{count}} audiobooks", { count: libraryExports.length })}</span>}
+        </div>
+        <h1>{t("Your audiobooks")}</h1>
+        <p>{t("library.storageDescription", { ns: "edition" })}</p>
+      </div>
+      {libraryExports.length > 0 && <div className="library-sunset" aria-hidden="true" />}
     </header>}
     {libraryError && <div className={`library-load-error ${libraryExports.length ? "has-editions" : ""}`} role="alert"><span className="library-error-symbol" aria-hidden="true">↻</span><p>{localizeErrorMessage(libraryError, t)}</p><button className="ghost" disabled={libraryLoading} onClick={() => void refreshLibrary()}>{t("Try again")} <span aria-hidden="true">↗</span></button></div>}
     {loadingFirstEditions ? <LibrarySkeleton model={{ t }} /> : libraryExports.length ? <div className="library-grid">{libraryExports.map((item) => <article key={item.id} className="library-book">
