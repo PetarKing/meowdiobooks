@@ -1,148 +1,107 @@
-/* The book opens edge to edge. The copy sits on an unprinted strip of sky. */
-.app-shell:has(.flying-book) {
-  --sky: #ffebc4;
-  --brass: #895219;
-  --letter: #ac2f27;
-  --title-ink: #103c3b;
-  --land: #fff4d8;
-  --land-ink: #382715;
-  background: var(--land);
+/* Use a quieter paper and ink on the opening spread. */
+.app-shell:has(.reading-room):not([data-presentation-palette]) {
+  --folio-canvas: #faf8f2;
+  --folio-paper: #fffefa;
+  --folio-soft: #efece4;
+  --folio-ink: #1c3435;
+  --folio-muted: #596362;
+  --folio-border: #dbdcd1;
+  --home-accent: #b2462c;
 }
-.app-shell[data-appearance="dark"]:has(.flying-book) {
-  --sky: #001d30;
-  --brass: #f0bf6b;
-  --letter: #ffbc56;
-  --title-ink: #fff4d7;
-  --land: #061d2d;
-  --land-ink: #fff1d2;
+.app-shell[data-appearance="dark"]:has(.reading-room):not([data-presentation-palette]) {
+  --folio-canvas: #182628;
+  --folio-paper: #213235;
+  --folio-soft: #293c3d;
+  --folio-ink: #faf4e5;
+  --folio-muted: #c1cdca;
+  --folio-border: #3b5051;
+  --home-accent: #ffa378;
 }
-.app-shell:has(.flying-book) .workspace .home-main { max-width: 2200px; padding: 0; }
-.app-shell:has(.flying-book) .workspace .home-main > .error-note { margin: 14px 5%; }
-.studio-hero.flying-book {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 100%;
-  min-height: 0;
-  gap: 0;
-  margin: 0;
-  background: var(--sky);
-  overflow: clip;
-  border-bottom: 3px double #b88642;
+.app-shell:has(.reading-room) {
+  --spread-width: 1340px;
+  --gutter: clamp(32px, 5vw, 72px);
 }
-.flying-book .sanctuary-art {
-  position: relative;
-  inset: auto;
-  grid-area: 1 / 1;
-  justify-self: end;
-  align-self: center;
-  width: 94%;
-  min-width: 0;
-  overflow: hidden;
-  height: auto;
-  border-radius: 0;
+.app-shell:has(.reading-room) :is(.topbar-inner, .workspace .home-main) {
+  max-width: var(--spread-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.app-shell:has(.reading-room) .workspace .home-main { padding-block: 0 56px; }
+.app-shell:has(.reading-room) .error-note { margin-top: 20px; }
+.app-shell:has(.reading-room):not([data-presentation-palette]) .topbar { background: var(--canvas); border-bottom: 1px solid var(--line); }
+.app-shell:has(.reading-room):not([data-presentation-palette]) .product-tabs button { font: 550 14px/1.3 var(--font-sans); padding-inline: 16px; }
+.app-shell:has(.reading-room):not([data-presentation-palette]) .product-tabs .active {
   background: transparent;
-  mask-image: linear-gradient(90deg, transparent, black 14%);
+  color: var(--home-accent);
+  border-radius: 0;
+  box-shadow: inset 0 -2px currentColor;
 }
-.flying-book .sanctuary-art > img {
-  display: block;
-  position: static;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1962 / 801;
-  transform: none;
-  object-fit: fill;
-}
-.flying-book .studio-hero-copy {
-  grid-area: 1 / 1;
-  width: 43%;
-  position: relative;
-  z-index: 1;
-  align-items: center;
-  align-self: center;
-  text-align: center;
-  padding: 24px 0 clamp(44px, 6vw, 128px) 2%;
-  color: var(--title-ink);
-}
-.flying-book .studio-hero-copy h1 {
-  font: 400 min(5.05vw, 110px)/.95 var(--font-hero);
-  letter-spacing: -.055em;
-  color: inherit;
-  margin: 14px 0 18px;
-}
-.flying-book .studio-hero-copy h1 em { color: var(--letter); }
-.flying-book .studio-hero-copy > p {
-  margin: 0 0 clamp(16px, 1.7vw, 32px);
-  width: 83%;
-  max-width: 355px;
-  color: inherit;
-  font: 500 clamp(13px, 1.12vw, 17px)/1.46 var(--font-sans);
-  text-wrap: balance;
-}
-.flying-book .quick-import { width: 77%; max-width: 398px; text-align: left; }
-.flying-book .quick-upload {
-  --ticket: #a62925;
-  grid-template-columns: 46px minmax(0, 1fr) 44px;
-  gap: 12px;
-  width: 100%;
-  color: #fff8df;
-  border: 2px solid #782218;
-  border-radius: 7px;
-  background: linear-gradient(145deg,#c5432d, var(--ticket) 45%, #8a1f22);
-  box-shadow: inset 0 0 0 3px var(--ticket), inset 0 0 0 4px #fbc575, 0 3px #661a15, 0 7px 12px #3d190c35;
-  padding: 13px 15px 13px 21px;
-}
-.flying-book .quick-upload:hover { background: linear-gradient(140deg, #ce4c33, #932124); }
-.flying-book .quick-upload:focus-within { outline: 3px solid var(--title-ink); outline-offset: 5px; }
-.flying-book .quick-upload-icon { background: transparent; color: #ffe3a2; border: 1px solid; border-radius: 50%; }
-.flying-book .quick-upload-icon svg { width: 24px; height: 24px; }
-.flying-book .quick-upload strong { font: 400 clamp(20px, 2vw, 29px)/1.07 var(--font-heading); letter-spacing: -.02em; }
-.flying-book .quick-upload > span:nth-of-type(2) { gap: 2px; }
-.flying-book .quick-upload small { font-size: 11px; color: #fff7df; margin: 0; }
-.flying-book .upload-arrow { display: grid; place-items: center; height: 100%; border-left: 1px dashed #ffd192; color: #ffdf97; padding-left: 12px; }
-.flying-book:has(.has-file) .studio-hero-copy { padding-block: 22px; }
-.flying-book .quick-import.has-file { padding: 12px; width: 88%; background: var(--paper); border: 3px double var(--brass); border-radius: 8px; }
-.flying-book .file-receipt { min-width: 0; padding: 4px; }
-.flying-book .home-mobile-library { color: var(--letter); }
-@media (min-width: 751px) and (max-width: 1070px) {
-  .flying-book .studio-hero-copy { padding-block: 12px 32px; }
-  .flying-book .quick-import { width: 85%; }
-  .flying-book .studio-hero-copy h1 { margin-block: 9px 14px; }
-  .flying-book .quick-upload { grid-template-columns: 36px minmax(0,1fr) 34px; gap: 8px; padding: 11px 14px; }
-  .flying-book .quick-upload-icon { width: 33px; height: 33px; }
-}
-@media (max-width: 750px) {
-  .app-shell:has(.flying-book) { padding-bottom: 0; }
-  .studio-hero.flying-book { display: flex; flex-direction: column; align-items: center; }
-  .flying-book .sanctuary-art {
-    width: 155%; align-self: flex-end;
-    mask-image: linear-gradient(black 88%, transparent);
-  }
-  .flying-book .studio-hero-copy { width: 100%; padding: 6px 16px 14px; }
-  .flying-book .studio-hero-copy h1 { font-size: clamp(35px, 10.6vw, 52px); margin-block: 6px 12px; }
-  .flying-book .studio-hero-copy > p { font-size: 14px; margin-bottom: 16px; }
-  .flying-book .music-box { position: absolute; top: -62px; right: 12px; width: 46px; }
-  .music-box > svg { display: none; }
-  .flying-book .quick-import, .flying-book .quick-import.has-file { width: 100%; }
-  .flying-book .quick-upload { padding: 10px 15px; grid-template-columns: 42px minmax(0,1fr) 34px; gap: 8px; }
-  .flying-book .home-mobile-library { margin-top: 6px; }
-  .flying-book:has(.has-file) .sanctuary-art { display: none; }
-}
-@media (max-width: 750px) and (max-height: 700px) {
-  .flying-book.studio-hero--compact .sanctuary-art { height: min(24dvh, 60vw); }
-  .flying-book.studio-hero--compact .sanctuary-art > img { object-fit: cover; object-position: center 41%; height: 100%; }
-  .flying-book.studio-hero--compact .sanctuary-art svg { display: none; }
-  .flying-book.studio-hero--compact .studio-hero-copy > p { margin-bottom: 12px; }
-}
+.app-shell:has(.reading-room):not([data-presentation-palette]) .theme-toggle { border: 0; color: var(--ink); }
+.app-shell:has(.reading-room):not([data-presentation-palette]) + .agent-guide-footer[data-appearance="light"] { background: #faf8f2; border-color: #dbdcd1; }
+.app-shell:has(.reading-room):not([data-presentation-palette]) + .agent-guide-footer[data-appearance="dark"] { background: #182628; border-color: #3b5051; }
 
-/* Each grid row sits on the same continuous ledge, including partial rows. */
-.flying-book + .home-flow {
-  width: min(94%, 1430px);
-  margin: 0 auto;
-  padding: clamp(18px, 2vw, 36px) 0;
-  color: var(--land-ink);
+.studio-hero.reading-room {
+  grid-template-columns: 1fr 1fr;
+  gap: 2%;
+  min-height: min(74dvh, 760px);
+  margin: 0;
+  padding-block: clamp(40px, 5.6vw, 78px);
 }
-.flying-book + .home-flow .panel-head { padding-inline: 1.5%; margin-bottom: 8px; }
+.reading-room.studio-hero--compact { min-height: 0; padding-block: clamp(40px, 4vw, 64px); }
+.reading-room .studio-hero-copy { padding: 0; }
+.reading-room .studio-hero-copy h1 {
+  font: 400 clamp(39px, 5.75vw, 86px)/1.04 var(--font-hero);
+  letter-spacing: -.05em;
+  margin: 0 0 20px;
+}
+.reading-room .studio-hero-copy h1 em {
+  color: var(--home-accent, var(--poppy));
+  font: italic .945em/1.15 Georgia, "Iowan Old Style", serif;
+  letter-spacing: -.042em;
+}
+.reading-room .studio-hero-copy h1 em:lang(zh) { font-style: normal; }
+.reading-room .studio-hero-copy > p { font: 400 clamp(15px, 1.26vw, 18px)/1.55 var(--font-sans); text-wrap: balance; max-width: 25em; }
+.reading-room .quick-upload {
+  display: flex;
+  gap: 18px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.reading-room .quick-upload strong {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  min-height: 54px;
+  font: 600 15px/1.3 var(--font-sans);
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 7px;
+}
+.reading-room .quick-upload:is(:hover, :focus-within) strong { background: var(--home-accent, var(--poppy)); color: var(--action-ink); }
+.reading-room .quick-upload .studio-glyph { width: 19px; height: 19px; }
+.reading-room .quick-upload small { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 0; }
+.reading-room .quick-import.has-file { max-width: min(100%, 440px); text-align: left; }
+.app-shell:not([data-presentation-palette]) .reading-room .quick-import-ready {
+  --poppy: var(--home-accent);
+  --blush: var(--surface-soft);
+}
+.app-shell:not([data-presentation-palette]) .reading-room .quick-import-ready .primary {
+  --poppy: var(--ink);
+  --poppy-dark: var(--home-accent);
+}
+.reading-room .quick-import-ready .file-receipt { border: 1px solid var(--line); }
+.reading-room .home-mobile-library { color: var(--home-accent, var(--poppy)); }
+
 .wip-shelf .panel-head { margin-bottom: 20px; }
 .wip-shelf .panel-head h2 { font-size: 28px; }
 .wip-shelf .local-assets-summary :is(span,b) { font-size: 12px; }
@@ -177,11 +136,31 @@
 .wip-shelf .recent-books small { margin-top: 6px; white-space: normal; overflow-wrap: anywhere; }
 .wip-shelf .recent-books .recent-book-open > b { grid-column: 2; font-weight: 600; color: var(--home-accent, var(--poppy)); }
 .wip-shelf .recent-book-delete { top: 9px; right: 0; margin-right: 0; opacity: 1; }
+@media (max-width: 860px) {
+  .reading-room .quick-upload { gap: 12px; }
+  .reading-room .quick-upload strong { padding-inline: 14px; min-height: 48px; font-size: 14px; gap: 7px; }
+  .reading-room .quick-upload small { font-size: 11px; }
+}
 @media (max-width: 750px) {
+  .app-shell:has(.reading-room) { --gutter: clamp(16px,5vw,28px); }
+  .studio-hero.reading-room { align-items: center; min-height: 0; padding-block: 30px 24px; gap: 12px; }
+  .reading-room .studio-hero-copy { align-items: center; text-align: center; width: 100%; }
+  .reading-room .studio-hero-copy h1 { font-size: clamp(38px, 11vw, 56px); margin-bottom: 14px; }
+  .reading-room .studio-hero-copy > p { max-width: 24em; font-size: 14px; }
+  .reading-room .quick-upload { margin-inline: auto; text-align: left; }
+  .reading-room .home-mobile-library { margin-top: 4px; }
+  .reading-room .sanctuary-art { width: min(84%, 38dvh, 375px); }
+  .reading-room:has(.has-file) .sanctuary-art { display: none; }
   .wip-shelf .panel-head { display: flex; align-items: center; margin-bottom: 14px; }
   .wip-shelf .local-assets-summary span { display: none; }
   .wip-shelf .panel-head h2 { font-size: 22px; }
   .wip-shelf .recent-books { gap: 0 18px; }
   .wip-shelf .recent-books .recent-book-open { padding: 16px 40px 16px 0; gap: 10px 14px; grid-template-columns: 62px minmax(0, 1fr); min-height: 118px; }
   .wip-shelf .recent-books strong { font-size: 18px; }
+}
+
+@media (max-width: 750px) and (max-height: 700px) {
+  .reading-room.studio-hero--compact { padding-block: 18px 16px; gap: 2px; }
+  .reading-room.studio-hero--compact .studio-hero-copy > p { margin-bottom: 14px; }
+  .reading-room.studio-hero--compact .sanctuary-art { width: min(58%, 30dvh); }
 }

@@ -26,9 +26,8 @@ export function HomePage({ model }: { model: HomePageModel; }) {
           <button className="primary" disabled={busy} onClick={() => void importBook()}>{t("Import book")} →</button>
         </div> : <label className="quick-upload">
           <input type="file" accept=".pdf,.epub,.txt,.md,application/pdf,application/epub+zip,text/plain,text/markdown" onChange={(event) => setFile(event.target.files?.[0])} />
-          <span className="quick-upload-icon" aria-hidden="true"><StudioGlyph name="import" /></span>
-          <span><strong>{t("Choose book")}</strong><small>{t("PDF, EPUB, TXT, Markdown")}</small><small>{t("Up to {{size}} MB", { size: importLimitMB })}</small></span>
-          <span className="upload-arrow" aria-hidden="true">↗</span>
+          <strong><StudioGlyph name="import" />{t("Choose book")}</strong>
+          <span><small>{t("PDF, EPUB, TXT, Markdown")}</small><small>{t("Up to {{size}} MB", { size: importLimitMB })}</small></span>
         </label>}
         {file && <p className="import-storage-note">{t("books.importStorageNotice", { ns: "edition" })}</p>}
       </section>

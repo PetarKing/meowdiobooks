@@ -144,6 +144,7 @@
   mask: url("./press-wave.svg") left center / 100px 100% repeat-x;
 }
 .generation-modal:has(.recording-booth) .processing-track i { border-radius: 0; }
+@keyframes studio-turn { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: no-preference) {
   .generation-modal:has(.processing-track.active) .recording-booth::before,
   .generation-modal:has(.processing-track.active) .recording-booth::after { animation: studio-turn 4.5s linear infinite; }

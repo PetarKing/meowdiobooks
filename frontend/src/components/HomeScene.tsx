@@ -1,29 +1,15 @@
-import { useContext } from "react";
-import { PresentationBoundary } from "./presentationContext";
-import day from "../assets/brand/flying-book-day.webp";
-import night from "../assets/brand/flying-book-night.webp";
+import cat from "../assets/brand/listening-cat.svg";
+import { MusicBox } from "./MusicBox";
 import "./HomeScene.css";
-import "./HomeHybrid.css";
 
-// The two paintings share the same coordinates. Keep the water and the moving
-// points of light in the artwork's frame, even when a phone crops the sky.
-export function HomeScene() {
-  const dark = useContext(PresentationBoundary)?.appearance === "dark";
-  return <div className="sanctuary-art" aria-hidden="true">
-    <img src={dark ? night : day} fetchPriority="high" alt="" width="1962" height="801" />
-    <svg viewBox="0 0 1962 801" fill="none" preserveAspectRatio="none">
-      <g className="book-water" stroke="#fffde1" strokeLinecap="round" strokeWidth="2" strokeDasharray="17 58 7 29">
-        <path d="M1056 453Q981 471 980 488Q938 497 930 554L918 690M963 505Q919 520 924 557L908 694M1000 480Q947 514 947 555L936 688M948 491Q909 516 907 575L897 675" />
-      </g>
-      {[[931,192],[1129,297],[1290,526],[1595,434],[1395,174],[1743,278],[1863,106],[1351,268],[1060,509],[1176,622],[1548,385],[857,587],[1492,47],[1715,561],[1168,713],[769,382]].map(([x,y],i) =>
-        <g key={x} transform={`translate(${x} ${y}) scale(${i % 3 === 1 ? 1 : .55})`}>
-          <path className="book-glint" style={{ animationDelay: `-${i * 1.37}s` }} fill="#fffadc" d="M0-23Q1-1 15 0Q1 1 0 23Q-1 1-15 0Q-1-1 0-23" />
-        </g>)}
-      <g className="book-song" fill="#ffefae" stroke="#81400a" strokeWidth="1.5">
-        {Array.from({ length: 10 }, (_, i) => <g key={i} style={{ animationDelay: `${i * .27}s` }}>
-          <path d="M1780 155v-42l31-8v39a9 7-25 1 1-4-6v-23l-23 6v32a9 7-25 1 1-4 2" />
-        </g>)}
-      </g>
+export function HomeScene({ hasFile }: { hasFile: boolean }) {
+  return <div className="sanctuary-art">
+    <img src={cat} alt="" width="640" height="410" />
+    <svg className="listening-notes" viewBox="0 0 640 410" fill="currentColor" aria-hidden="true">
+      <path d="M64 110c-11-3-18 6-14 11 4 6 18 2 17-8l-1-24c8 2 11 6 11 10 5-12-9-13-13-21Z" />
+      <path d="M106 52c-12-3-17 6-11 9 5 3 12-1 13-7l3-20 16-2-2 15c-10-2-16 5-11 9 6 4 12-1 13-6l4-26-22 4Z" />
+      <path d="M425 51c-11-4-18 5-13 10s15 0 15-7l4-20q9 7 6 12c8-8-4-13-7-22Z" />
     </svg>
+    {!hasFile && <MusicBox />}
   </div>;
 }

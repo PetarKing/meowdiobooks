@@ -39,16 +39,18 @@ describe("Selected PDF import", () => {
     } finally { await changeAppLocale("en"); }
   });
 
-  it("switches the sanctuary without losing the selected file", () => {
+  it("keeps the illustration and replacement file across theme changes", () => {
     const { container, rerender } = render(<PresentationRoot appearance="light"><ImportPage /></PresentationRoot>);
     const scene = container.querySelector(".sanctuary-art img");
     expect(scene).toHaveAttribute("alt", "");
-    const daytime = scene?.getAttribute("src");
+    const artwork = scene?.getAttribute("src");
+    expect(artwork).toBeTruthy();
     const replacement = new File(["%PDF"], "another.pdf", { type: "application/pdf" });
     fireEvent.change(screen.getByLabelText("Choose another file"), { target: { files: [replacement] } });
 
     rerender(<PresentationRoot appearance="dark"><ImportPage /></PresentationRoot>);
-    expect(scene?.getAttribute("src")).not.toEqual(daytime);
+    expect(container.querySelector(".sanctuary-art img")).toHaveAttribute("src", artwork);
+    expect(container.querySelector("[data-appearance]")).toHaveAttribute("data-appearance", "dark");
     expect(screen.getByText(replacement.name)).toBeInTheDocument();
   });
 

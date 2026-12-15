@@ -1,51 +1,32 @@
-/* Painted in the coordinate space of the spreads, independent of the layout. */
-.flying-book .sanctuary-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.book-glint { opacity: .46; }
-.book-song g, .book-water { opacity: 0; }
-.music-box { position: relative; display: grid; place-items: center; width: min(230px, 70%); height: 50px; color: var(--brass); }
-.music-box > svg { width: 100%; }
+.reading-room .sanctuary-art { position: relative; width: 100%; }
+.reading-room .sanctuary-art > img { display: block; width: 100%; height: auto; }
+.reading-room .sanctuary-art > svg { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+.listening-notes { color: var(--home-accent, var(--poppy)); }
+/* Pin the music box to the earcup at (337, 163) in the 640 × 410 drawing. */
 .music-box-key {
   position: absolute;
-  width: 46px;
-  height: 46px;
+  left: calc(337 / 640 * 100%);
+  top: calc(163 / 410 * 100%);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 10%;
+  min-width: 44px;
+  min-height: 44px;
+  aspect-ratio: 1;
+  background: none;
+  border: 0;
   border-radius: 50%;
-  border: 2px solid #ffd78b;
+  color: #fff3da;
   padding: 0;
-  background: #10233a;
-  color: #fff3bb;
-  box-shadow: 0 0 0 1px #845637, 0 3px 6px #140b0a55;
   cursor: pointer;
 }
-.music-box-key::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: repeating-radial-gradient(circle, transparent 0 2px, #ffffff35 2.5px 3px),
-    conic-gradient(from 25deg, transparent, #ffe9aa59, transparent 25%, transparent 50%, #ffe9aa55, transparent 75%);
-}
-.music-box-key svg { display: block; position: relative; margin: auto; width: 72%; padding: 1px; border-radius: 50%; background: #a1252d; border: 1px solid #ffe6ad; }
-.music-box-key:is(:hover, :focus-visible) { outline: 2px solid var(--brass); outline-offset: 3px; }
-.music-box-key:hover svg { background: #bc412b; }
+.music-box-key svg { display: block; width: min(90%, 8vw, 52px); }
+.music-box-key:is(:hover, :focus-visible, [data-playing=true]) { color: #ffbc68; }
+.music-box-key:focus-visible { outline: 3px solid #fff3da; outline-offset: -2px; box-shadow: 0 0 0 3px #1b3035; }
 @media (prefers-reduced-motion: no-preference) {
-  .music-box-key[data-playing=true]::before { animation: studio-turn 2.1s linear infinite; }
-  .book-water { opacity: .74; animation: waterfall 1.3s linear infinite; }
-  .book-glint { animation: book-light 4.7s ease infinite; }
-  .flying-book:has([data-playing=true]) .book-glint { animation-duration: 1.16s; }
-  .flying-book:has([data-playing=true]) .book-song g { animation: song-flight 2.75s linear infinite; }
+  .sanctuary-art:has([data-playing=true]) .listening-notes path { animation: listening 1.16s ease-in-out infinite; }
+  .sanctuary-art:has([data-playing=true]) .listening-notes path:nth-child(2) { animation-delay: -.29s; }
+  .sanctuary-art:has([data-playing=true]) .listening-notes path:nth-child(3) { animation-delay: -.58s; }
 }
-@keyframes studio-turn { to { transform: rotate(1turn); } }
-@keyframes waterfall { to { stroke-dashoffset: -111; } }
-@keyframes book-light {
-  0%, 45%, 70%, 100% { opacity: 0; }
-  55% { opacity: 1; }
-  62% { opacity: .35; }
-}
-@keyframes song-flight {
-  0% { opacity: 0; transform: translate(0, 0); }
-  14% { opacity: 1; transform: translate(-75px, -90px); }
-  32% { transform: translate(-245px, -55px); }
-  56% { opacity: 1; transform: translate(-520px, -77px); }
-  80% { transform: translate(-817px, 80px); }
-  100% { opacity: 0; transform: translate(-980px, 285px); }
-}
+@keyframes listening { 50% { transform: translateY(-12px); } }

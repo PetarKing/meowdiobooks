@@ -70,17 +70,10 @@ export function MusicBox() {
   }
 
   const label = t(playing ? "Stop music box" : "Play music box");
-  return <div className="music-box">
-    <svg viewBox="0 0 280 60" fill="none" stroke="currentColor" aria-hidden="true">
-      {["", "translate(280 0) scale(-1 1)"].map(transform => <g key={transform} transform={transform}>
-        <path d="M7 30h97m-75-5c30 0 41-15 58-8 13 5 5 12-1 8s2-7 6-4m-46 14c24 0 31 16 46 7 11-7-6-10-4-3m8-27 9 10m-9 26 9-10" />
-        <path fill="currentColor" stroke="none" d="m8 22 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm28 8 10-3 10 3-10 3zm30-17 1.7 3.3L71 18l-3.3 1.7L66 23l-1.7-3.3L61 18l3.3-1.7z" />
-      </g>)}
+  if (unavailable || typeof AudioContext === "undefined") return null;
+  return <button type="button" className="music-box-key" aria-label={label} title={label} onClick={toggle} data-playing={playing}>
+    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+      {playing ? <rect x="14" y="14" width="12" height="12" rx="1" /> : <path d="M15 12 29 20 15 28Z" />}
     </svg>
-    {!unavailable && typeof AudioContext !== "undefined" && <button type="button" className="music-box-key" aria-label={label} title={label} onClick={toggle} data-playing={playing}>
-      <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
-        {playing ? <rect x="14" y="14" width="12" height="12" rx="1" /> : <path d="M15 12 29 20 15 28Z" />}
-      </svg>
-    </button>}
-  </div>;
+  </button>;
 }
