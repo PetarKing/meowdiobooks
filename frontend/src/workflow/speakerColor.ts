@@ -17,7 +17,7 @@ export function stableHue(value: string) {
   return identityHash(value) % 360;
 }
 
-function identityHash(value: string) {
+export function identityHash(value: string) {
   let hash = 2166136261;
   for (const character of value) {
     hash = Math.imul(hash ^ character.codePointAt(0)!, 16777619);

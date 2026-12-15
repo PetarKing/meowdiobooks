@@ -8,14 +8,25 @@ import { changeAppLocale } from "../i18n";
 
 const original = new File(["%PDF sample"], "the-play-radio-drama-script.pdf", { type: "application/pdf" });
 
-function ImportPage({ importing = vi.fn(), busy = false }: { importing?: HomePageModel["importBook"]; busy?: boolean }) {
+function ImportPage({ books = [], importing = vi.fn(), busy = false }: { books?: HomePageModel["books"]; importing?: HomePageModel["importBook"]; busy?: boolean }) {
   const { t } = useTranslation();
   const [file, setFile] = useState<File | undefined>(original);
   return <HomePage model={{
-    importLimitMB: "500", books: [], booksError: false, booksLoading: false, refreshBooks: vi.fn(), busy, file, setFile, importBook: importing, deletingBookId: undefined,
+    importLimitMB: "500", books, booksError: false, booksLoading: false, refreshBooks: vi.fn(), busy, file, setFile, importBook: importing, deletingBookId: undefined,
     openingBookId: undefined, navigateProduct: vi.fn(), openBook: vi.fn(), setBookPendingDeletion: vi.fn(), t,
   }} />;
 }
+
+it("keeps a book’s jacket when another book leaves the shelf", () => {
+  const first = { id: "book-1", title: "Alice", source_name: null, source_kind: null, page_count: 10 };
+  const second = { ...first, id: "book-2", title: "Emma" };
+  const { rerender } = render(<ImportPage books={[first, second]} />);
+  const jacket = () => screen.getByRole("button", { name: /Emma.*Continue/ }).querySelector(".manuscript");
+  const originalArt = jacket()?.innerHTML;
+  expect(originalArt).toBeTruthy();
+  rerender(<ImportPage books={[second]} />);
+  expect(jacket()?.innerHTML).toEqual(originalArt);
+});
 
 describe("Selected PDF import", () => {
   it.each(["en", "zh-CN"] as const)("shows the home heading without a studio eyebrow in %s", async locale => {

@@ -1,3 +1,4 @@
+import { identityHash } from "../workflow/speakerColor";
 import type { WizardStep } from "../workflow/navigation";
 
 // Each glyph shares the same stroke and optical size. Text remains the label.
@@ -27,20 +28,70 @@ export function Ribbon() {
   </svg>;
 }
 
-/** Gilt tooling for the local shelf. Export covers always come from the book. */
-export function Manuscript({ edition }: { edition: number }) {
-  return <svg className="manuscript" viewBox="0 0 84 100" fill="none" stroke="currentColor" aria-hidden="true">
-    <g strokeWidth=".8">
-      <path d="M3 50C3-4 81-4 81 50S3 104 3 50Zm4 0C7 0 77 0 77 50S7 100 7 50Z" />
-      {Array.from({ length: 32 }, (_, i) =>
-        <path key={i} d={i % 4 ? "M42 13v4" : "M42 13v7"} transform={`rotate(${i * 11.25} 42 50)`} />)}
-      <path d="M15 13Q36 15 42 1q6 14 27 12M15 87q21-2 27 12 6-14 27-12" />
-    </g>
-    <g fill="currentColor" stroke="none">
-      <path d="m42 1 4 6-4 6-4-6zm0 86 4 6-4 6-4-6zM0 50l5-4 5 4-5 4zm74 0 5-4 5 4-5 4z" />
-      {edition === 0 && <path d="M51 25c-24 8-20 41 13 34C49 86 9 63 23 37q10-15 28-12Zm2 5 2 9 8 3-8 2-2 9-3-9-8-2 8-3Z" />}
-      {edition === 1 && <path d="M42 21c0 11-13 16-13 27 0 19 26 19 26 0 0-11-13-16-13-27ZM28 41C12 28 11 63 36 63 25 57 23 51 20 40ZM56 41C72 28 73 63 48 63 59 57 61 51 64 40ZM41 64h2v15h-2Z" />}
-      {edition === 2 && <path d="M43 20 24 56l19-4Zm3 9 15 27-15-4ZM19 59l24-4 22 4-9 10H30Zm6 13h34l-7 3H32Z" />}
-    </g>
+// Local jackets stay with the book across shelf reordering. Exports keep their own covers.
+const jackets = [
+  <>
+    <path fill="#cf785a" d="M0 0h72v98H0z" />
+    <path fill="#fee6bc" d="M8 98 72 8v22L26 98Zm27 0 37-54v19L48 98Z" />
+  </>,
+  <>
+    <path fill="#303955" d="M0 0h72v98H0z" />
+    <path fill="#fde0ab" d="M49 19c-31-10-44 37-9 40 14 1 24-11 24-23-18 17-34-7-15-17Z" />
+    <path fill="#797ca4" d="M0 86 43 63l29 14v21H0Z" />
+    <path fill="#c6a9ac" d="M0 78q34 9 72 3v17H0Z" />
+  </>,
+  <>
+    <path fill="#cf9984" d="M0 0h72v98H0z" />
+    <circle cx="57" cy="33" r="38" fill="#802f34" />
+    <circle cx="20" cy="72" r="27" fill="#edcda7" />
+    <path fill="#372f42" d="M46 69a38 38 0 0 1-25-24q22 1 25 24" />
+  </>,
+  <>
+    <path fill="#335b70" d="M0 0h72v98H0z" />
+    <path fill="#9ac8c7" d="M0 40 72 5v10L0 50Zm0 17 72-35v10L0 67Zm0 17 72-35v10L0 84Z" />
+  </>,
+  <>
+    <path fill="#adc4a5" d="M0 0h72v98H0z" />
+    <circle cx="47" cy="29" r="15" fill="#faeac1" />
+    <path fill="#59806a" d="M0 78 72 43v55H0Z" />
+    <path fill="#214642" d="M0 90q16-10 25-9C12 67 21 29 28 17c7 16 11 57 3 62l41-9v28H0Z" />
+  </>,
+  <>
+    <path fill="#284c55" d="M0 0h72v98H0z" />
+    <circle fill="#f3d9a8" cx="44" cy="31" r="16" />
+    <path fill="#80aba4" d="M0 43q22-10 43 2t29-7v60H0Z" />
+    <path fill="#447779" d="M0 70q36-29 72-20v48H0Z" />
+    <path fill="#173541" d="M0 54q17 2 32 14t40 4v26H0Z" />
+  </>,
+  <>
+    <path fill="#dbb89c" d="M0 0h72v98H0z" />
+    <path fill="#b35132" d="M0 28h72v42H0z" />
+    <circle cx="38" cy="49" r="14" fill="#f3dda6" />
+  </>,
+  <>
+    <path fill="#edc378" d="M0 0h72v98H0z" />
+    <circle fill="#c45a36" cx="24" cy="32" r="14" />
+    <path fill="#ffefc2" d="M40 11 15 64h25Zm4 15v38h17Z" />
+    <path fill="#254851" d="M0 70h72v28H0z" />
+    <path fill="#ecbb6a" d="M19 74h41l-6 4H26Zm8 9h20l-7 2Z" />
+  </>,
+  <>
+    <path fill="#a54537" d="M0 0h72v98H0z" />
+    <path fill="#f9d1a2" d="M16 98V42a22 22 0 0 1 44 0v56Z" />
+    <path fill="#d2693e" d="M16 98V50a16 16 0 0 1 32 0v48Z" />
+    <path fill="#722e35" d="M16 98V63a9 9 0 0 1 18 0v35Z" />
+  </>,
+  <>
+    <path fill="#2c5460" d="M0 0h72v98H0z" />
+    <path fill="#c4d7d0" d="m0 65 24-42 14 21 17-11 17 32v33H0Z" />
+    <path fill="#58918b" d="m0 82 44-37 28 22v31H0Z" />
+  </>,
+];
+
+export function Manuscript({ bookId }: { bookId: string }) {
+  return <svg className="manuscript" viewBox="0 0 72 98" aria-hidden="true">
+    {jackets[identityHash(bookId) % jackets.length]}
+    <path d="M0 0h5v98H0z" opacity=".17" />
+    <path d="M6 0h1v98H6z" fill="#fff" opacity=".34" />
   </svg>;
 }

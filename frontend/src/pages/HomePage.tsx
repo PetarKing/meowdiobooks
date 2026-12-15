@@ -46,11 +46,11 @@ export function HomePage({ model }: { model: HomePageModel; }) {
           <b>{books.length === 1 ? t("1 book") : t("{{count}} books", { count: books.length })}</b>
           <span>{t("{{size}} used", { size: formatFileSize(totalAssetBytes) })}</span>
         </div>}>
-          <div className="recent-books">{books.map((row, index) => {
+          <div className="recent-books">{books.map(row => {
             const opening = openingBookId === row.id;
             return <article key={row.id}>
               <button className="recent-book-open" disabled={Boolean(openingBookId) || Boolean(deletingBookId)} aria-busy={opening} onClick={() => void openBook(row)}>
-                <Manuscript edition={index % 3} />
+                <Manuscript bookId={row.id} />
                 <span className="recent-book-details">
                   <strong>{row.title}</strong>
                   <small>{t("{{count}} pages · {{size}}", { count: row.page_count ?? "?", size: formatFileSize(row.asset_size_bytes ?? 0) })}</small>
