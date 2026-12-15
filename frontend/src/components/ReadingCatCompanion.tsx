@@ -4,8 +4,8 @@ import { ReadingCatIllustration } from './ReadingCatIllustration';
 import './ReadingCatCompanion.css';
 
 /** Decorative only: never delays navigation, import, or Library controls. */
-export function ReadingCatCompanion({ variant }: { variant: 'library' | 'empty' }) {
-  const quiet = variant === 'library';
+export function ReadingCatCompanion({ variant }: { variant: 'resting' | 'empty' }) {
+  const quiet = variant === 'resting';
   const [hidden, setHidden] = useState(() => document.hidden);
   useEffect(() => {
     const update = () => setHidden(document.hidden);

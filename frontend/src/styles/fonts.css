@@ -31,5 +31,6 @@
 :root {
   --font-heading: "Geist Serif", "Iowan Old Style", Baskerville, "Times New Roman", serif;
   --font-hero: "Geist Serif Heart", "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --font-passage: "Geist Serif", Georgia, "Songti SC", serif;
   --font-reading: "Geist Sans", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
 }

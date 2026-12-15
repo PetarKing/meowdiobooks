@@ -1,3 +1,4 @@
+import { stableHue } from "../workflow/speakerColor";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -56,15 +57,6 @@ function tilePreviewFor(voice: CastVoice, selections: Record<string, string>) {
 
 function sharedGroupFor(voice: CastVoice, selections: Record<string, string>) {
   return tilePreviewFor(voice, selections)?.sharedVoiceGroupId;
-}
-
-function stableHue(value: string) {
-  let hash = 2166136261;
-  for (const character of value) {
-    hash ^= character.codePointAt(0) ?? 0;
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0) % 360;
 }
 
 function sharedGroupStyles(groupIds: string[]) {

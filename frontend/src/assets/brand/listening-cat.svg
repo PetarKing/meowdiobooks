@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="410" viewBox="0 0 640 410" fill="none" stroke="#1b3035" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+  <defs>
+    <!-- Restrict the print texture to the ink. The page shows through the cutout. -->
+    <filter id="paper" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".69" numOctaves="3" stitchTiles="stitch" result="fibres"/>
+      <feColorMatrix in="fibres" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feBlend in2="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <!-- A teal cloth binding, a dark spine, and a paperback. -->
+    <path d="M92 375q147-5 321-4t167 4q-12 5-167 4t-321-4" fill="#192d31" stroke="none"/>
+    <path d="M538 311c6 0 6 8 0 9l-8 43h8q6 8 0 10H150q-30-2-29-34 0-28 29-28Z" fill="#47877c"/>
+    <path d="M536 320c-6 10-6 33 0 43H156q-22 0-21-23 0-20 21-20Z" fill="#fff1d2"/>
+    <path d="M536 320q-5 8-5 12l-370-1-18 25q-8-5-7-17 1-19 20-19" fill="#d2b88b" stroke="none"/>
+    <path d="m172 338 108-1m122 3 127-1m-47 4 47-1m-374 12 207-1m88 3 80-1" stroke-width="1.5" opacity=".65"/>
+    <path d="M268 345h35l-5 54-17-14-19 13Z" fill="#c34e36"/>
+    <path d="M259 345h89" stroke-width="2"/>
+    <g transform="rotate(-1 342 289)">
+      <rect x="163" y="263" width="347" height="49" rx="8" fill="#1b3035"/>
+      <path d="M184 265v45m6-45v45m288-45v45m7-45v45" stroke="#e1ae62" stroke-width="2"/>
+      <path d="M222 287h68m90 0h62m-190 5h37m91 0h37" stroke="#d7a765" stroke-width="1.7"/>
+      <path d="M335 288c-30-3-38-27-13-15l13 15c10-25 34-18 14-6l-14 6c-25-3-34 10-24 13s22-10 24-13c11 12 22 17 26 10q5-10-26-10Z" stroke="#edae66" stroke-width="2"/>
+    </g>
+    <path d="M116 222h396c30 0 31 44 1 44H115q-7-3 0-8l5-27h-4q-7-4 0-9Z" fill="#c14932"/>
+    <path d="M116 231h392q17 0 17 13 0 14-17 14H115q5-15 1-27Z" fill="#fff1d2" stroke-width="2.5"/>
+    <path d="M120 232h388q13 1 14 9l-403-3" stroke="none" fill="#d8bd8f"/>
+    <path d="m120 242 86-1m-78 9 170 1m109-4 103 1m-70 5 61 1" stroke-width="1.35" opacity=".65"/>
+    <!-- Curled tabby. -->
+    <path d="M227 209c28-89 126-138 232-106 52 15 85 51 84 96q-2 28-46 27l-197-1Z" fill="#e87b3c"/>
+    <g fill="#aa4224" stroke="none">
+      <path d="M353 100q-2 24 20 57-7-32 1-60Zm44-4q-4 36 15 74c-2-18-1-52 10-72Zm47 5q-7 11 2 47 4-21 17-42Z"/>
+      <path d="M532 160q-21-14-39-5 31 6 43 20Zm8 24q-25-15-46-4 30 4 46 15Z"/>
+    </g>
+    <path d="M484 200c-10-37-60-43-91-21-19 14-6 25-42 23q-26-1-21 21l133 2" fill="#ef8a48"/>
+    <path d="M465 224H336q-4-10 5-14 13-7 26-4c44 13 76-5 98 18Z" fill="#ffedc8" stroke="none"/>
+    <path d="M360 216q-7 2-6 8m-4-10q-8 2-8 10m45-27q12-12 29-12" stroke-width="2"/>
+    <!-- Tail. -->
+    <path d="M532 161c24 38-1 67 22 98 13 18 39 5 34-24-2-18-22-33-4-43 21-12 51 37 31 82-13 30-58 45-89 16-23-21-22-53-27-68q-4-11-18-14" fill="#ed8340"/>
+    <path d="M504 239q18-14 38-7l4 15q-22-7-38 10Zm12 34q11-14 32-19l7 10q-21 8-27 26Zm28 27q1-17 18-31h12q-14 16-11 34Zm40 0q1-17-3-34l8-10q16 13 17 29Zm5-58q10-11 31-9l-1 20q-14-5-31 0Z" fill="#a84025" stroke="none"/>
+    <path d="M586 225q18-9 29-6c-5-14-19-33-31-26q-13 6 2 32Z" fill="#ffedc8" stroke="none"/>
+    <!-- Headphone band and far ear. -->
+    <path d="M126 160C99 8 325-34 343 150l-16 7C301 1 127 21 142 154Z" fill="#1b3035"/>
+    <path d="M131 110C160 1 298 7 327 112" stroke="#f6c982" stroke-width="2"/>
+    <path d="M140 123q21-2 27 33c3 26-6 41-24 42-32 2-37-72-3-75Z" fill="#324c50"/>
+    <path d="M135 130q-15 28 2 57" stroke="#ffdda5" stroke-width="2"/>
+    <!-- Face. -->
+    <path d="M152 137c-5-23-2-58 4-75 3-10 42 21 53 30 19-4 38-3 56 1q17-13 44-27c9-4 5 45 4 65 9 15 13 27 10 46-5 34-49 51-94 51s-89-18-88-54q0-19 11-37Z" fill="#f28a45"/>
+    <path d="m162 117 2-42q19 12 32 26-18 3-34 16Zm113-17q11-9 28-19l-2 38q-9-13-26-19Z" fill="#a94129" stroke="none"/>
+    <path d="M166 109q-2-12 1-26l22 17Zm118-10 16-12-2 22Z" fill="#ffb797" stroke="none"/>
+    <path d="M201 100q13 5 18 27l-3-34Zm25-8 8 38 8-38Zm28 2q-7 11-9 33 11-21 25-28ZM143 161l27 10-27 2Zm1 20q8 2 26 0l-17 13Zm166-18-22 9 19 2Zm-3 19-19 1 14 10Z" fill="#aa4224" stroke="none"/>
+    <path d="M166 208c-4-18 25-30 41-37 14-7 17-26 24-26 10 1 9 20 23 25 31 11 49 24 39 42-30 21-96 17-127-4Z" fill="#fff0d3" stroke="none"/>
+    <path d="M179 155q12 18 28 2m46 0q13 14 27-1" stroke-width="4.3"/>
+    <path d="M220 174q10-4 20 0l-10 9Z" fill="#1b3035" stroke-width="2"/>
+    <path d="M230 182c0 11-11 15-17 6m17-6c0 11 12 14 17 6" stroke-width="2.8"/>
+    <path d="M195 180q-41-4-78 8m80-2q-47 6-70 21m74-15q-20 8-34 21m102-32 50 3m-54 4 47 13" stroke-width="1.9"/>
+    <path d="m185 172-3 4m10-4-3 4m86-3-2 4m9-4-2 5" stroke="#bf502c" stroke-width="2"/>
+    <!-- Forepaws. -->
+    <path d="M190 219c-42-25-62-4-57 18 4 19 24 23 40 14q10-7 16-28m54 2c11-15 24-21 43-16 13 4 24 20 9 34q-21 21-42-3" fill="#fff0d3"/>
+    <path d="M145 251q-5-5-2-13m14 17q-5-4-3-14m101 0q-1-8 6-12m4 18q-2-8 6-13" stroke-width="2.2"/>
+    <!-- Near earcup. Its centre is the play control. -->
+    <path d="M326 122q36-8 45 31c9 32-12 54-39 52q-36-2-37-39-1-33 31-44Z" fill="#1b3035"/>
+    <circle cx="337" cy="163" r="36" fill="#37675f"/>
+    <circle cx="337" cy="163" r="27" stroke="#f6cc89" stroke-width="2" fill="#1b3035"/>
+  </g>
+</svg>

@@ -1,3 +1,4 @@
+import { StudioGlyph } from "../components/StudioArtwork";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type {
@@ -23,7 +24,7 @@ import type { DialogueConflictGroup } from "./helpers";
 import { speakerAccent } from "../workflow/speakerColor";
 
 export function StepEyebrow({ stage, children }: { stage: WizardStep; children: ReactNode; }) {
-  return <span className="step-eyebrow">{children}<PhaseHelp stage={stage} /></span>;
+  return <span className="step-eyebrow" data-studio-stage={stage}><StudioGlyph name={stage} />{children}<PhaseHelp stage={stage} /></span>;
 }
 
 export function PageTitle({ stage, step, title, copy }: { stage: WizardStep; step: string; title: string; copy?: string; }) {

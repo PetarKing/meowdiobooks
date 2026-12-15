@@ -1,3 +1,4 @@
+import { ReadingCatCompanion } from "../components/ReadingCatCompanion";
 import type {
   AcceptanceDecision,
   ReviewCapability,
@@ -321,7 +322,10 @@ export function ReviewPage({ model }: { model: ReviewPageModel; }) {
   return <>
     <PageTitle stage="review" step={t("Step 3 · Review")} title={t("Review your manuscript")} copy={t("Check the examples and choose what to keep or skip. Changes apply when you accept the review.")} />
     {keptScriptCount > 0 && <p className="evidence-help" role="status">{t("{{count}} bracketed passages kept spoken. No individual decisions needed.", { count: keptScriptCount })}</p>}
-    {totalGroups === 0 ? <WorkflowEmpty className="review-empty" symbol="✓" title={t("Nothing needs review")} copy={t("No chapter starts or text issues need your attention.")} /> : <>
+    {totalGroups === 0 ? <div className="review-clear">
+      <ReadingCatCompanion variant="resting" />
+      <WorkflowEmpty className="review-empty" symbol="✓" title={t("Nothing needs review")} copy={t("No chapter starts or text issues need your attention.")} />
+    </div> : <>
 
       <div className="review-desk">
       <aside className="review-queue" aria-label={t("Decision queue")}>

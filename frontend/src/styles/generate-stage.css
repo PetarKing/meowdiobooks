@@ -20,7 +20,14 @@
 .chapter-library-controls, .chapter-library-controls button { font-size: 12px; }
 .chapter-library-controls button { min-height: 40px; border: 0; background: transparent; }
 .chapter-card-grid { border: 0; gap: 0; }
-.chapter-card { position: relative; isolation: isolate; grid-template-columns: 22px 40px minmax(0, 1fr) minmax(170px, 220px) 48px; gap: 22px; min-height: 104px; padding: 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+@media (min-width: 751px) {
+  .chapter-card-grid { background: var(--paper); border-radius: 12px; box-shadow: var(--shadow-sm); }
+  .chapter-card:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+  .chapter-card:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; border-bottom: 0; }
+  .chapter-track-number b { font: 400 22px/1 var(--font-heading); color: var(--binding); }
+  .chapter-card.selected:not(.generated, .purchased) { box-shadow: inset 3px 0 var(--poppy); }
+}
+.chapter-card { position: relative; isolation: isolate; grid-template-columns: 22px 40px minmax(0, 1fr) minmax(170px, 220px) 48px; gap: 22px; min-height: 88px; padding: 16px 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
 .chapter-card:hover:not(.unavailable) { background: color-mix(in srgb, var(--matcha-soft) 65%, transparent); }
 .chapter-card.selected, .chapter-card.has-audio.selected, .chapter-card.selected.generated, .chapter-card.selected.stale { background: color-mix(in srgb, var(--blush) 72%, transparent); box-shadow: none; }
 .chapter-card.generated, .chapter-card.purchased { background: color-mix(in srgb, var(--gilt) 14%, var(--paper)); }
@@ -52,6 +59,7 @@
 .generation-selection.is-floating { gap: 16px; padding: 12px 20px; border: 1px solid var(--line-strong); border-left: 4px solid var(--poppy); border-radius: 12px; background: color-mix(in srgb, var(--paper) 94%, transparent); box-shadow: 0 13px 40px rgb(var(--shadow-color) / .18); backdrop-filter: blur(14px); }
 .generation-selection.is-floating .generation-selection-copy b { font-size: 19px; }
 .generation-selection-copy b { font: 500 21px/1.3 var(--font-display); }
+.generation-selection .selection-spark .studio-ribbon { width: 40px; }
 .generation-selection .selection-spark { width: auto; height: auto; background: transparent; color: var(--poppy); border: 0; box-shadow: none; }
 .generation-kept-audio { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .generation-selection-actions { gap: 12px; }
@@ -66,8 +74,12 @@
   .chapter-card { grid-template-columns: 22px 32px minmax(0, 1fr) 170px 46px; gap: 16px; }
   .chapter-card h3 { font-size: 23px; }
 }
+@media (min-width: 751px) and (max-width: 960px) {
+  .chapter-card { grid-template-columns: 22px 30px minmax(0, 1fr) 100px 46px; gap: 12px; }
+  .chapter-card h3 { font-size: 20px; }
+}
 @media (max-width: 750px) {
-  .generate-hero { padding: 8px 0 26px; margin-bottom: 16px; }
+  .generate-hero { padding: 8px 0 12px; margin-bottom: 8px; }
   .generate-hero-copy h1 { font-size: 38px; }
   .generate-hero-copy p { font-size: 14px; }
   .generate-hero-stats { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -90,17 +102,22 @@
   .chapter-card .chapter-estimates dt { font-size: 11px; }
   .chapter-card .chapter-estimates dd { font-size: 12px; }
   .chapter-card .chapter-listen, .chapter-card.stale .chapter-listen { grid-column: 3; grid-row: 1; width: 44px; height: 44px; align-self: start; }
-  .generation-selection { padding: 16px max(14px, env(safe-area-inset-right)) 16px max(14px, env(safe-area-inset-left)); display: grid; grid-template-columns: 1fr; gap: 20px; }
-  .generation-selection { grid-template-columns: 1fr; }
-  .generation-selection-actions { flex-direction: column-reverse; margin: 0; gap: 12px; }
-  .generation-selection-actions .primary, .generation-selection-actions .ghost { width: 100%; }
-  .generation-selection-actions:has(> .ghost) { width: 100%; grid-template-columns: 1fr; }
-  .chapter-split-button { align-self: flex-start; }
-  .generation-selection.is-floating { gap: 10px; padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); }
-  .generation-selection.is-floating .generation-selection-copy { display: flex; gap: 8px; }
-  .generation-selection.is-floating .generation-selection-copy b { font: 600 13px/1.25 var(--font-sans); }
-  .generation-selection.is-floating .generation-selection-actions { flex-direction: row; align-items: center; gap: 8px; }
-  .generation-selection.is-floating .generation-selection-actions:has(> .ghost) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .generation-selection.is-floating .generation-selection-actions .primary, .generation-selection.is-floating .generation-selection-actions .ghost { min-height: 44px; padding: 10px 12px; font-size: 12px; width: 100%; }
-  .generation-selection.is-floating .chapter-split-button { min-height: 44px; padding-inline: 0; }
+  .generation-selection, .generation-selection.is-floating {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  }
+  .generation-selection-copy { gap: 8px; }
+  .generation-selection .generation-selection-copy b { font: 600 13px/1.25 var(--font-sans); }
+  .generation-selection-actions { margin: 0; align-items: center; gap: 8px; }
+  .generation-selection-actions:has(> .ghost) { width: 100%; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .generation-selection-actions .primary, .generation-selection-actions .ghost { min-height: 44px; padding: 10px 6px; font-size: 12px; width: 100%; text-wrap: balance; }
+  .generation-selection .chapter-split-button { min-height: 44px; padding-inline: 0; }
+}
+@media (max-width: 750px) and (max-height: 680px) {
+  .generate-hero { padding: 0; margin-bottom: 4px; }
+  .generate-hero-copy h1 { font-size: 27px; }
+  .chapter-library-toolbar { gap: 0; padding-bottom: 0; margin-bottom: 8px; }
+  .chapter-filter-tabs button { min-height: 44px; }
 }

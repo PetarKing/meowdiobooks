@@ -13,16 +13,14 @@
 .reading-cat-companion .guide-scene-sleep { opacity: 0; }
 .reading-cat-companion .guide-scene-notes { opacity: .65; animation: companion-float 8s ease-in-out infinite; }
 .reading-cat-companion[data-paused="true"] * { animation-play-state: paused !important; }
-.library-head:has(.reading-cat-companion--library) { align-items: center; justify-content: flex-start; }
-.library-head:has(.reading-cat-companion--library) .library-head-copy { flex: 1; }
-.reading-cat-companion--library { width: 126px; flex: 0 0 126px; margin: -24px -2px -14px -18px; }
-.reading-cat-companion--library .guide-scene-orbit,
-.reading-cat-companion--library .guide-scene-pages,
-.reading-cat-companion--library .guide-scene-notes,
-.reading-cat-companion--library .guide-scene-cherry,
-.reading-cat-companion--library .guide-scene-green { opacity: .25; }
-.reading-cat-companion--library .guide-scene-awake { display: none; }
-.reading-cat-companion--library .guide-scene-sleep { opacity: 1; }
+.reading-cat-companion--resting { width: min(220px, 60%); margin: 0 auto; }
+.reading-cat-companion--resting .guide-scene-orbit,
+.reading-cat-companion--resting .guide-scene-pages,
+.reading-cat-companion--resting .guide-scene-notes,
+.reading-cat-companion--resting .guide-scene-cherry,
+.reading-cat-companion--resting .guide-scene-green { opacity: .25; }
+.reading-cat-companion--resting .guide-scene-awake { display: none; }
+.reading-cat-companion--resting .guide-scene-sleep { opacity: 1; }
 .reading-cat-companion--empty { width: 100%; max-width: 720px; isolation: auto; }
 .reading-cat-companion--empty .reading-cat-companion-art { position: relative; }
 .app-shell:has(.library-atmosphere) { position: relative; isolation: isolate; overflow: clip; }
@@ -49,9 +47,5 @@
   .library-page--empty .library-empty-copy h1 { font-size: clamp(39px,10vw,49px); margin: 18px 0; }
   .library-page--empty .library-empty-copy p { font-size: 14px; margin-bottom: 20px; }
   .reading-cat-companion--empty { width: min(100%, 360px); margin: auto; }
-  .reading-cat-companion--library { width: 90px; flex-basis: 90px; margin: -8px -2px -4px -12px; }
-  .library-head:has(.reading-cat-companion--library) { gap: 14px; flex-wrap: wrap; }
-  .library-head:has(.reading-cat-companion--library) .library-head-copy { min-width: 160px; }
-  .library-head:has(.reading-cat-companion--library) .library-count { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .reading-cat-companion * { animation: none !important; } }

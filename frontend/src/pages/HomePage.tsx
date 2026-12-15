@@ -1,3 +1,4 @@
+import { Manuscript, StudioGlyph } from "../components/StudioArtwork";
 import type { WorkflowModel } from "../app/useWorkflowModel";
 import { StudioHero } from "../components/StudioHero";
 import { Panel } from "../components/Ui";
@@ -10,7 +11,7 @@ export function HomePage({ model }: { model: HomePageModel; }) {
   const totalAssetBytes = books.reduce((total, row) => total + (row.asset_size_bytes ?? 0), 0);
 
   return <>
-    <StudioHero compact={books.length > 0} title={<>{t("From page")}<br /><em>{t("to performance.")}</em></>} description={t("Turn a book into an audiobook, with control at every step.")}>
+    <StudioHero compact={books.length > 0} hasFile={Boolean(file)} title={<>{t("From page")}<br /><em>{t("to performance.")}</em></>} description={t("Turn a book into an audiobook, with control at every step.")}>
       <section className={`quick-import ${file ? "has-file" : ""}`} aria-labelledby="quick-import-title">
         <h2 id="quick-import-title" className="visually-hidden">{t(file ? "Ready to begin" : "Start another book")}</h2>
         {file ? <div className="quick-import-ready">
@@ -25,9 +26,8 @@ export function HomePage({ model }: { model: HomePageModel; }) {
           <button className="primary" disabled={busy} onClick={() => void importBook()}>{t("Import book")} →</button>
         </div> : <label className="quick-upload">
           <input type="file" accept=".pdf,.epub,.txt,.md,application/pdf,application/epub+zip,text/plain,text/markdown" onChange={(event) => setFile(event.target.files?.[0])} />
-          <span className="quick-upload-icon" aria-hidden="true">＋</span>
-          <span><strong>{t("Choose book")}</strong><small>{t("PDF, EPUB, TXT, Markdown")}</small><small>{t("Up to {{size}} MB", { size: importLimitMB })}</small></span>
-          <span className="upload-arrow" aria-hidden="true">↗</span>
+          <strong><StudioGlyph name="import" />{t("Choose book")}</strong>
+          <span><small>{t("PDF, EPUB, TXT, Markdown")}</small><small>{t("Up to {{size}} MB", { size: importLimitMB })}</small></span>
         </label>}
         {file && <p className="import-storage-note">{t("books.importStorageNotice", { ns: "edition" })}</p>}
       </section>
@@ -45,10 +45,11 @@ export function HomePage({ model }: { model: HomePageModel; }) {
           <b>{books.length === 1 ? t("1 book") : t("{{count}} books", { count: books.length })}</b>
           <span>{t("{{size}} used", { size: formatFileSize(totalAssetBytes) })}</span>
         </div>}>
-          <div className="recent-books">{books.map((row) => {
+          <div className="recent-books">{books.map(row => {
             const opening = openingBookId === row.id;
             return <article key={row.id}>
               <button className="recent-book-open" disabled={Boolean(openingBookId) || Boolean(deletingBookId)} aria-busy={opening} onClick={() => void openBook(row)}>
+                <Manuscript bookId={row.id} />
                 <span className="recent-book-details">
                   <strong>{row.title}</strong>
                   <small>{t("{{count}} pages · {{size}}", { count: row.page_count ?? "?", size: formatFileSize(row.asset_size_bytes ?? 0) })}</small>

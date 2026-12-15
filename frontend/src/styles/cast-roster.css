@@ -8,7 +8,7 @@
   --roster-accent: var(--line-strong);
   position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) 96px;
   align-items: center; align-content: start; grid-template-rows: auto; gap: 8px; min-width: 0; min-height: 112px; height: auto;
-  padding: 14px 14px 14px 22px; border: 0; border-radius: 5px;
+  padding: 14px 14px 14px 22px; border: 0; border-radius: 12px;
   background: var(--paper); box-shadow: 0 1px 0 var(--line);
   overflow: hidden; text-align: left; transition: background 180ms ease;
 }
@@ -21,7 +21,7 @@
 .cast-board .cast-roster-card.cast-roster-identity::before,
 .voice-cast-board .cast-roster-card.cast-tile-shell::before {
   content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0;
-  width: 6px; background: var(--roster-accent);
+  width: 4px; background: var(--roster-accent);
 }
 .cast-board .cast-roster-card:hover { background: var(--surface-soft); box-shadow: 0 1px 0 var(--line); transform: none; }
 .cast-board .cast-roster-copy,
@@ -51,7 +51,7 @@
   height: calc(100% + 18px); overflow: visible; pointer-events: none;
   fill: none; stroke: color-mix(in srgb, var(--roster-accent) 45%, var(--paper)); stroke-width: 1.4;
 }
-.cast-board .cast-roster-curve .cast-roster-field { fill: color-mix(in srgb, var(--roster-accent) 24%, var(--paper)); stroke: none; }
+.cast-board .cast-roster-curve .cast-roster-field { fill: color-mix(in srgb, var(--roster-accent) 12%, var(--paper)); stroke: none; }
 .cast-board .cast-roster-curve .field-vertical,
 .cast-board .cast-roster-curve .curve-vertical { display: none; }
 .cast-board .cast-roster-identity .cast-roster-portrait,
@@ -61,9 +61,21 @@
   place-items: center; margin: 0; padding: 0; border: 0; border-radius: 0;
   background: transparent; color: var(--ink); box-shadow: none;
 }
+/* Ink identifies the speaker. The edge and text carry the review state. */
+.cast-medallion {
+  position: absolute;
+  width: min(80px, 100%);
+  height: 100%;
+  z-index: -1;
+  color: var(--binding);
+  pointer-events: none;
+}
+.portrait-tone-0 .cast-medallion { color: var(--poppy); }
+.portrait-tone-1 .cast-medallion { color: var(--green); }
+.portrait-tone-2 .cast-medallion { color: color-mix(in srgb, var(--ink) 45%, #558baf); }
 .cast-board .cast-roster-identity .cast-roster-portrait strong,
 .voice-cast-board .cast-roster-card .cast-roster-portrait.voice-tile-portrait strong {
-  color: inherit; font: 500 clamp(35px,3.5vw,46px)/1 var(--font-display); letter-spacing: -.065em;
+  color: inherit; font: 400 clamp(25px,2.4vw,32px)/1 var(--font-heading); letter-spacing: -.03em;
 }
 .voice-cast-board .voice-cast-tile.cast-roster-copy {
   grid-column: 1 / -1; align-self: stretch; width: auto;

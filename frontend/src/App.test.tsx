@@ -1013,6 +1013,7 @@ describe('v2 wizard', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel audio generation' }))
     await waitFor(() => expect(wizardApi.cancelJob).toHaveBeenCalledWith('generate-job'))
     expect(within(dialog).getByRole('button', { name: 'Canceling…' })).toBeDisabled()
+    expect(within(dialog).getByRole('progressbar')).not.toHaveClass('active')
     finishJob({ id: 'generate-job', status: 'succeeded', result: {} })
     // The dialog disappears during commit; the passive effect then restores scrolling.
     await waitFor(() => {
@@ -1073,6 +1074,7 @@ describe('v2 wizard', () => {
 
     const dialog = await screen.findByRole('dialog', { name: 'Making your selected chapters…' })
     expect(await within(dialog).findByText('Reconnecting to processing status…')).toBeInTheDocument()
+    expect(within(dialog).getByRole('progressbar')).not.toHaveClass('active')
     expect(localStorage.getItem('meowdiobooks.activeJob')).toBe('generate-job')
 
     fireEvent(window, new Event('focus'))

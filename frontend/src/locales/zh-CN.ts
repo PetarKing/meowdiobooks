@@ -1,4 +1,6 @@
 const zhCN: Record<string, string> = {
+  "Play music box": "播放八音盒",
+  "Stop music box": "停止八音盒",
   "Fast extraction with OCR recovery.": "快速提取，并自动恢复图片文字。",
   "Uses OCR where needed before speaker detection.": "在识别说话人之前，按需使用 OCR 恢复文字。",
   "image text check": "图片文字检查",
