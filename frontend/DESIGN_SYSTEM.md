@@ -1,6 +1,6 @@
-# Meowdiobooks design system — The flying book
+# Meowdiobooks design system
 
-The studio follows a flying book through a day and a night. An illustrated landscape frames the import action, and a different cat pin marks each workflow stage. The contracts below describe the shipped source. Visual fixtures use synthetic data and do not establish backend or deployed-host behavior.
+Home pairs the import control with a sleeping tabby. A different cat pin marks each workflow stage. The contracts below describe the shipped source. Visual fixtures use synthetic data and do not establish backend or deployed-host behavior.
 
 ## Foundations
 
@@ -13,11 +13,11 @@ The studio follows a flying book through a day and a night. An illustrated lands
 | Primary action | `#a42f4d` | `#ffc96e` |
 | Success | `#436627` | `#b6dcac` |
 
-The table describes the default app shell. Its warm paper and midnight blue overrides live in `src/styles/illustrated-studio.css`. The neutral defaults in `src/styles/appearance.css` still serve shared components, independent dialogs and custom host palettes. The static canopy and wash fill the working column up to the edge of the rail.
+The table describes the default app shell outside Home. Home uses a lighter paper or dark charcoal background and a terracotta accent in `components/HomeHybrid.css`. Its warm paper and midnight blue overrides live in `src/styles/illustrated-studio.css`. The neutral defaults in `src/styles/appearance.css` still serve shared components, independent dialogs and custom host palettes. The static canopy and wash fill the working column up to the edge of the rail.
 
 Status colors have matching foreground/background tokens in each appearance. The header has one icon button for appearance. With no preference it follows the OS; clicking sets the opposite explicit appearance for 12 hours and persists its deadline locally. Expiry resumes the current device appearance, including after reload or wake. Its accessible name and pressed state remain available to assistive technology. Hosts can control appearance without changing workflow data. See [the appearance contract](../docs/APPEARANCE.md) for controlled properties, sibling palettes and portal propagation.
 
-The typography roles use locally bundled Geist 1.9.0: Heart for the Home headline, Regular Serif for display headings, book titles and selected passages, and Sans for controls and guidance. The passage stack includes a Songti fallback for Chinese. The existing serif stack remains the wordmark, monogram and small utility-display fallback. Serif uses its released upright Regular weight; the home emphasis keeps its cherry colour. Fonts use `font-display: swap`, retain system fallbacks, and require no external font service. See the [approved typography roles and screenshots](../docs/reviews/geist-typography.md). A 4px spacing rhythm, restrained borders and modest corner radii support the content. Do not enlarge headings or decorative surfaces at the expense of the first decision.
+The typography roles use locally bundled Geist 1.9.0: Heart for the opening line on Home, Regular Serif for display headings, book titles and selected passages, and Sans for controls and guidance. The passage stack includes a Songti fallback for Chinese. The existing serif stack remains the wordmark, monogram and small utility-display fallback. The second line of the Home headline uses system italic Georgia where available. Chinese stays upright. Fonts use `font-display: swap`, retain system fallbacks, and require no external font service. See the [approved typography roles and screenshots](../docs/reviews/geist-typography.md). A 4px spacing rhythm, restrained borders and modest corner radii support the content. Do not enlarge headings or decorative surfaces at the expense of the first decision.
 
 ## Brand artwork
 
@@ -25,10 +25,10 @@ The application uses `BrandWordmark` (capital M, heart over i, no subtitle) and 
 
 ### Inside the sanctuary
 
-- Home selects one wide WebP for the active appearance. The copy and import ticket sit in the open sky on desktop. On phones the composition crops to the book above the headline and gets shorter when space is scarce. Selecting a file makes room for the receipt and replacement action.
-- The red play button starts a short original music-box melody using Web Audio. It stops on a second click, completion, page hiding or navigation away from the view. Keep it silent until pressed. The player has no access to book audio or user content.
-- Local books use a separate SVG stamp and painted cloth binding. The overlapping vinyl record in Library stays behind the actual cover. The art appears only in the UI.
-- The ribbon in `components/StudioArtwork.tsx` turns into a waveform on Home, Generate, Export and Library. Stage glyphs sit beside translated headings. These SVGs are decorative. Keep the screen’s meaning intact if an image fails to load.
+- Home uses one SVG in both themes. Import comes first in reading order. On phones the drawing sits below the controls and disappears when a file is selected.
+- The play button on the cat’s headphones starts a short original music-box melody using Web Audio. It stops on a second click, completion, page hiding or navigation away from the view. Keep it silent until pressed. The player has no access to book audio or user content.
+- Each local book ID selects one of ten decorative SVG jackets. Adding or removing another book preserves that choice. The overlapping vinyl record in Library stays behind the actual cover. The art appears only in the UI.
+- The ribbon in `components/StudioArtwork.tsx` turns into a waveform on Generate, Export and Library. Stage glyphs sit beside translated headings. These SVGs are decorative. Keep the screen’s meaning intact if an image fails to load.
 - The recording dialog shows a daylight or moonlit booth. Below 681px of viewport height the scene shrinks. At 560px or less it disappears. Job data alone drives progress. Queueing, waiting for capacity, reconnecting, cancellation requests and finishing stop both tape reels. The waveform is a decorative mask for the progress bar and does not measure sound.
 - The sleeping SVG cat accompanies a review with no issues. A sunset panorama appears above completed Library editions. A refresh error keeps existing editions visible. Custom palettes omit the booth and the Library panorama.
 - The [artwork record](../docs/ASSET_PROVENANCE.md#inside-the-sanctuary) lists the sources and WebP settings. The app never sends book text to an illustration service.
@@ -52,7 +52,7 @@ Native chapter playback publishes chapter, book and author metadata through the 
 - All modal backdrops use `DialogBackdrop`, a body portal that preserves the originating `PresentationRoot` appearance and semantic palette. Its shared scrim covers the complete viewport above shell headers and footers; hosts may supply visual tokens through its ordinary `style` prop when outside a presentation context. Small confirmations compose it with `DialogSurface`, `dialog-card` and `dialog-actions` from the public primitive sheet. The card provides padding, bounded width/height and internal scrolling; full workbench inspectors keep their own geometry. `DialogSurface` owns the shared keyboard lifecycle, background inert isolation and reference-counted document/body scroll lock, retaining the page position until the last modal closes. Nested portals keep only the last surface interactive. The lifecycle registry belongs to the document under a versioned shared symbol so independently bundled App and `/ui` entry points cannot release each other’s locks or trap each other’s focus during a host handoff. Progress dialogs omit `onDismiss` so Escape never cancels a job. Hosts retaining a native modal can consume `useModalScrollLock` from `/ui`, though native dialogs must own their own focus lifecycle.
 - Loading preserves context: keep the initiating label, add progress when measurable, and prevent duplicate actions.
 - Empty states explain what unlocks the surface. Library load failures have their own Retry state and never claim the library is empty; failed refresh retains the last successful editions. Errors are announced, visually anchored in red, and retain user work. Warnings use amber; success uses sage.
-- The painted spread stays still. SVG water, glints and notes animate using CSS. Notes follow the music-box playback state. On working screens, use motion for real transitions or job activity. The canopy remains static.
+- The notes beside the cat move only while the music box plays and motion is enabled. On working screens, use motion for real transitions or job activity. The canopy remains static.
 - `prefers-reduced-motion` disables transforms, looping animation, and nonessential transitions. State changes must remain legible without motion.
 
 ## Responsive behavior

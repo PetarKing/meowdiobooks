@@ -48,22 +48,20 @@ Prompt: “Create one premium decorative bitmap asset for a Japanese-inspired fa
 
 ### Inside the sanctuary
 
-The December 2026 studio update uses six local WebPs generated with the built-in ImageGen tool. The input material came from this repository and the resulting design study. No book covers, user manuscripts or voice samples were supplied. All paths below are relative to `frontend/src/assets/`.
+The December 2026 studio update uses four local WebPs generated with the built-in ImageGen tool. The input material came from this repository and the resulting design study. No book covers, user manuscripts or voice samples were supplied. All paths below are relative to `frontend/src/assets/`.
 
 | File | Dimensions | WebP encoding | Source and direction |
 | --- | --- | --- | --- |
-| `brand/flying-book-night.webp` | 1962 × 801 | `cwebp -q 85` | Original panoramic painting. A tabby with gold glasses, red scarf and headphones rides a mechanical book carrying a moonlit city and a gramophone. Keep the left sky clear for live copy. |
-| `brand/flying-book-day.webp` | 1964 × 801 | `cwebp -q 85` | Relight the night spread with an ivory sky, coral sun, jade hills and cherry blossoms. Preserve the subject and framing. |
-| `illustrations/studio-pins.webp` | 660 × 440 | `cwebp -resize 660 0 -q 88` | Use the night cat as a character reference for six circular stage illustrations in a three-by-two sheet, from magnifying glass to ribbon-bound edition. |
+| `illustrations/studio-pins.webp` | 660 × 440 | `cwebp -resize 660 0 -q 88` | Use the tabby from the previously generated moonlit flying-book study as a character reference for six circular stage illustrations in a three-by-two sheet, from magnifying glass to ribbon-bound edition. |
 | `illustrations/booth-night.webp` | 1120 × 458 | `cwebp -q 86 -resize 1120 0` | Use the recording dialog study to paint a standalone booth. Place the cat at a brass mic with round glasses and headphones, a burgundy book, cherry boughs and a moonlit round window. |
 | `illustrations/booth-day.webp` | 1120 × 458 | `cwebp -q 86 -resize 1120 0` | Use the same study and camera angle in spring daylight with pale mountains, dappled sun and cream paper. |
 | `illustrations/library-sunset.webp` | 1360 × 426 | `cwebp -q 84 -resize 1360 0` | Use the night booth as a character reference. Show the cat asleep on the bound volume, the folded glasses, cloth spines, brass lamp and sunset beyond the sanctuary. |
 
 The initial recording dialog study used the saved [phone progress dialog](verification/generation-estimates/after-running-phone.png) and [daylight Home](reviews/dark-appearance/home-light.jpg). Only the separately generated scenes ship. Progress values, translated labels and actions remain HTML.
 
-The ribbon, action glyphs, manuscript binding and cast medallion are original SVG paths in `components/StudioArtwork.tsx` and `components/CastRosterCard.tsx` under `frontend/src/`. The review completion state reuses the repository’s reading-cat SVG.
+The ribbon, action glyphs, ten decorative book jackets and cast medallion are original SVG paths in `components/StudioArtwork.tsx` and `components/CastRosterCard.tsx` under `frontend/src/`. The review completion state reuses the repository’s reading-cat SVG.
 
-The brass ornament, water, glints, flying notes, book stamps and `styles/press-wave.svg` are original SVG work. The original music-box tune and its two bell partials are synthesized locally in `components/MusicBox.tsx` with the Web Audio API. It uses no recordings or samples.
+The sleeping tabby in `assets/brand/listening-cat.svg`, the notes in `components/HomeScene.tsx` and the waveform in `styles/press-wave.svg` are original vector drawings. The cat uses a single set of paths in both themes. The original music-box tune and its two bell partials are synthesized locally in `components/MusicBox.tsx` with the Web Audio API. It uses no recordings or samples.
 
 ## Heart brand identity — 31 October 2026
 
