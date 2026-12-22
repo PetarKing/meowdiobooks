@@ -44,7 +44,7 @@
     "react-i18next": "^17.0.9",
     "three": "0.186.1",
     "typescript": "5.8.3",
-    "vite": "6.4.5"
+    "vite": "6.4.6"
   },
   "devDependencies": {
     "@eslint/js": "9.27.0",
